@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PasantConnect | Gestión de Pasantías ITAT</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡️</text></svg>">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['Poppins', 'sans-serif'] 
+                    },
+                    // INICIO DE CORRECCIÓN DE COLORES PARA MEJOR CONTRASTE
+                    colors: {
+                        primary: { 
+                            50: '#eef2ff', 
+                            100: '#e0e7ff', 
+                            200: '#cbd5e1',
+                            500: '#4f46e5', 
+                            600: '#4338ca', 
+                            700: '#3730a3', 
+                            800: '#312e81', 
+                            900: '#1e1b4b' 
+                        },
+                        accent: { 500: '#f97316', 600: '#ea580c' },
+                        dark: '#1f2937',
+                        base: { 
+                            100: '#f1f5f9', 
+                            800: '#213245', 
+                            900: '#121E2C'  
+                        } 
+                    },
+                    // FIN DE CORRECCIÓN DE COLORES
+                    animation: {
+                        'spin-slow': 'spin 15s linear infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slide-in-left': 'slideInLeft 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+                        'fade-out-fast': 'fadeOutFast 0.3s ease-in forwards',
+                        'fade-in-fast': 'fadeInFast 0.5s ease-out 0.3s forwards'
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            'from': { opacity: '0', transform: 'translateY(30px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInLeft: {
+                            'from': { opacity: '0', transform: 'translateX(-50px)' },
+                            'to': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        fadeOutFast: {
+                            'from': { opacity: '1', transform: 'translateY(0)' },
+                            'to': { opacity: '0', transform: 'translateY(-10px)' },
+                        },
+                        fadeInFast: {
+                            'from': { opacity: '0', transform: 'translateY(10px)'},
+                            'to': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos Globales */
+        body { background-color: #f3f4f6; }
+        
+        /* Efecto 3D en Tarjetas */
+        .card-3d {
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .card-3d:hover {
+            transform: perspective(1000px) rotateX(1deg) rotateY(1deg) scale(1.02);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Contenedor Login 3D */
+        .login-container-3d {
+            transform-style: preserve-3d;
+            perspective: 1500px;
+        }
+        .login-graphic-3d {
+            background: linear-gradient(140deg, #4f46e5, #312e81);
+            transform: rotateY(-10deg) rotateX(5deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .login-container-3d:hover .login-graphic-3d {
+            transform: rotateY(-12deg) rotateX(3deg) scale(1.02);
+        }
+
+        /* Chat Scrollbar */
+        .chat-container::-webkit-scrollbar { width: 4px; }
+        .chat-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
+        .chat-container::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .chat-container { scroll-behavior: smooth; }
+        
+        /* Home Page Profesional 3D */
+        .hero-background {
+            background: linear-gradient(-45deg, #1e1b4b, #312e81, #0f172a, #3730a3);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .hero-card:hover {
+            transform: perspective(1500px) rotateY(5deg) rotateX(2deg) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Swap de Features */
+        .feature-grid.active {
+            display: grid;
+            animation: fade-in-fast 0.5s ease-out 0.3s forwards;
+        }
+        .feature-grid.inactive {
+            animation: fade-out-fast 0.3s ease-in forwards;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            background-color: #213245; /* base-800 - CORREGIDO */
+            border: 1px solid #334155; /* base-700 */
+            border-radius: 1.5rem; /* rounded-3xl */
+            overflow: hidden;
+        }
+        .faq-item summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary:after {
+            content: '\f078'; /* FontAwesome chevron-down */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            transition: transform 0.3s ease;
+        }
+        .faq-item[open] summary:after { transform: rotate(180deg); }
+        .faq-item .faq-content {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: #cbd5e1; /* primary-200 - CORREGIDO */
+            border-top: 1px solid #334155; /* base-700 */
+        }
+
+        /* Estilos para SweetAlert (usados en modales) */
+        .swal2-input, .swal2-select {
+            width: 100% !important;
+            border-radius: 0.75rem !important; /* rounded-xl */
+            border: 1px solid #94a3b8 !important; /* border-primary-300 */
+            font-size: 1rem !important;
+            padding: 0.75rem 1rem !important;
+        }
+        .swal2-input:focus, .swal2-select:focus {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.3) !important; /* focus:ring-primary-200 */
+            border-color: #4f46e5 !important; /* focus:border-primary-500 */
+        }
+        
+        /* Estilos para subida de avatar */
+        .avatar-upload-container {
+            position: relative;
+            cursor: pointer;
+        }
+        .avatar-upload-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 50%;
+        }
+        .avatar-upload-container:hover .avatar-upload-overlay {
+            opacity: 1;
+        }
+        #avatar-upload-input {
+            display: none;
+        }
+        /* Mejoras para modales y responsividad */
+        #edit-user-modal { z-index: 20000; }
+        .swal2-container { z-index: 30000 !important; }
+        .swal2-popup { width: 100% !important; max-width: 640px !important; }
+        @media (max-width: 768px) {
+            .sidebar { position: static !important; width: 100% !important; }
+            .login-graphic-3d { display: none !important; }
+        }
+        /* Evitar que el sidebar se solape con el contenido en pantallas grandes */
+        .sidebar { z-index: 10; }
+        .main-content { z-index: 0; }
+        .icon-btn { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; border:1px solid rgba(0,0,0,0.06); background:#fff; cursor:pointer; }
+        .icon-btn:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(16,24,40,0.06); }
+        .cupo-controls { display:flex; gap:6px; align-items:center; justify-content:center; }
+        @media (max-width: 1024px) {
+            .icon-btn { width:30px; height:30px; }
+        }
+        /* Animaciones y transiciones suaves */
+        .fade-up { animation: fadeUp 360ms cubic-bezier(.2,.9,.3,1) both; }
+        @keyframes fadeUp {
+            from { transform: translateY(8px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .row-hover:hover { background-color: rgba(79,70,229,0.03); transform: translateY(-4px); transition: transform 220ms ease, background-color 220ms ease; }
+        .btn-primary-soft { background: linear-gradient(180deg, rgba(79,70,229,0.12), rgba(79,70,229,0.06)); color: #312e81; border-radius: 10px; padding: .5rem .75rem; }
+        .pagination-btn { padding: .35rem .6rem; border-radius: .5rem; border: 1px solid rgba(0,0,0,0.06); background: #fff; cursor: pointer; }
+        .pagination-btn.active { background: #4f46e5; color: #fff; border-color: rgba(79,70,229,0.9); }
+    </style>
+</head>
+<body class="h-full flex flex-col min-h-screen">
+
+    <div id="app" class="flex-1 flex flex-col relative">
+        <!-- UI de respaldo: visible mientras carga la app JS -->
+        <div id="fallback-ui" class="mx-auto max-w-4xl p-8 w-full">
+            <header class="text-center py-8">
+                <h1 class="text-3xl font-bold text-gray-800">PasantConnect</h1>
+                <p class="text-gray-600 mt-2">Gestión de Pasantías — vista rápida</p>
+            </header>
+            <main class="grid gap-6 sm:grid-cols-2">
+                <div class="card-3d rounded-2xl p-6" style="background: var(--card); color: var(--text);">
+                    <h2 class="text-xl font-semibold" style="color: var(--text);">Acceso</h2>
+                    <p class="text-sm mt-2" style="color: var(--muted);">Inicia sesión con tu cuenta para ver la aplicación completa.</p>
+                    <a href="#" onclick="document.getElementById('edit-user-modal').style.display='block'; return false;" class="btn-primary inline-block mt-4" style="background: var(--primary); color: var(--text); border-radius: .65rem; padding: .6rem .95rem;">Abrir demo</a>
+                </div>
+                <div class="card-3d rounded-2xl p-6 hero-card hero-background" style="background: var(--surface); color: var(--text);">
+                    <h2 class="text-xl font-semibold" style="color: var(--text);">Resumen</h2>
+                    <p class="text-sm mt-2" style="color: var(--muted);">Panel de control simplificado mientras la aplicación carga.</p>
+                </div>
+            </main>
+        </div>
+        </div>
+    
+    <div id="edit-user-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50" style="display: none;">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 max-h-[90vh] overflow-auto animate-fade-in-up transform-gpu perspective-1000">
+            <button onclick="App.closeEditModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 p-2 rounded-md" title="Cerrar">×</button>
+            <form onsubmit="event.preventDefault(); App.handleUpdateUser()">
+                <h2 class="text-2xl font-bold text-primary-900 mb-6">Editar Perfil de Usuario</h2>
+                <div class="flex items-center gap-4 mb-4">
+                    <div id="edit-avatar-preview" class="w-20 h-20 rounded-full bg-primary-600 text-white flex items-center justify-center font-extrabold text-xl overflow-hidden">
+                        <!-- Avatar preview inserted here -->
+                    </div>
+                    <div>
+                        <label for="edit-avatar-input" class="inline-block bg-primary-600 text-white py-2 px-3 rounded-lg cursor-pointer text-sm">Cambiar Foto</label>
+                        <input id="edit-avatar-input" type="file" accept="image/*" style="display:none" onchange="App.handleImageUploadModal(event)">
+                        <p class="text-xs text-gray-500 mt-1">Máx 2MB. JPG/PNG.</p>
+                    </div>
+                </div>
+                
+                <input type="hidden" id="edit-user-id">
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-dark mb-2">Nombre Completo</label>
+                        <input type="text" id="edit-user-name" class="swal2-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-dark mb-2">Email (No editable)</label>
+                        <input type="email" id="edit-user-email" class="swal2-input" disabled>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-dark mb-2">Rol</label>
+                        <select id="edit-user-role" class="swal2-select" required onchange="App.toggleEditPasanteFields()">
+                            <option value="pasante">Pasante</option>
+                            <option value="supervisor">Supervisor</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+                    <div id="edit-pasante-fields" class="space-y-4 pt-4 border-t">
+                            <div>
+                                <label class="block text-sm font-semibold text-dark mb-2">Mención</label>
+                                <select id="edit-user-mencion" class="swal2-select"></select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-dark mb-2">Empresa</label>
+                                <select id="edit-user-company" class="swal2-select"></select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-dark mb-2">Promedio (Nota)</label>
+                                <input type="number" step="0.01" min="0" max="20" id="edit-user-average" class="swal2-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-dark mb-2">Horas Requeridas</label>
+                                <input id="edit-user-targethours" type="number" min="1" class="swal2-input">
+                            </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row justify-end gap-4 mt-8">
+                    <button type="button" onclick="App.closeEditModal()" class="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-dark font-bold py-2 px-6 rounded-lg transition">Salir sin guardar</button>
+                    <button type="submit" class="w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-lg transition">Guardar y salir</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+       
+        /**
+         * =============================================================================
+         * CAPA DE DATOS Y PERSISTENCIA (vProducción)
+         * =============================================================================
+         */
+        const DataLayer = {
+            KEY: 'itat_pasantias_v_prod_final',
+            
+            generateUniqueId() {
+                const timestamp = Date.now().toString().slice(-6);
+                const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+                return parseInt(timestamp + random);
+            },
+
+            seed() {
+                return {
+                    users: [
+                        { id: 1, name: 'Admin Aura Prime', email: 'admin@itat.edu.ve', pass: 'admin123', role: 'admin', avatar: 'A', avatar_url: null, lastLogin: '2025-11-23T10:00:00Z', birthdate: '1990-01-01', mencion: 'N/A', company: 'ITAT', average: 20.00 },
+                        { id: 6, name: 'Tutor Académico A', email: 'tutor_a@itat.edu.ve', pass: '123456', role: 'supervisor', is_tutor: true, company: 'ITAT (Tutoría)', avatar: 'T', avatar_url: null, phone: '0414-0000001', assigned_count: 0, birthdate: '1985-03-12', mencion: 'N/A', average: 19.00 }, 
+                        { id: 7, name: 'Tutor Académico B', email: 'tutor_b@itat.edu.ve', pass: '123456', role: 'supervisor', is_tutor: true, company: 'ITAT (Tutoría)', avatar: 'B', avatar_url: null, phone: '0414-0000002', assigned_count: 0, birthdate: '1992-07-20', mencion: 'N/A', average: 18.00 },
+                        { id: 2, name: 'Ing. Jhean Méndez', email: 'supervisor@empresa.com', pass: '123456', role: 'supervisor', company: 'Tech Solutions C.A.', avatar: 'J', avatar_url: null, phone: '0412-1234567', birthdate: '1988-11-05', mencion: 'N/A', average: 17.00 },
+                        { id: 9, name: 'Lic. Maria Peña', email: 'supervisor@innovate.com', pass: '123456', role: 'supervisor', company: 'Innovate Group', avatar: 'M', avatar_url: null, phone: '0416-9876543', birthdate: '1990-06-15', mencion: 'N/A', average: 18.00 },
+
+                        // --- Pasantes (Sin asignar por defecto) ---
+                        { id: 3, name: 'Juan Cortez', email: 'juan@itat.edu.ve', pass: '123456', role: 'pasante', supervisor_id: null, tutor_id: null, company: null, target_hours: 420, approved_hours: 0, cedula: 'V-30123456', mencion: 'Telemática', average: '18.50', avatar: 'J', avatar_url: null, birthdate: '2005-04-15' },
+                        { id: 4, name: 'Gabriela Soto', email: 'gabsoto@itat.edu.ve', pass: '123456', role: 'pasante', supervisor_id: null, tutor_id: null, company: null, target_hours: 420, approved_hours: 0, cedula: 'V-29567890', mencion: 'Informática', average: '17.25', avatar: 'G', avatar_url: null, birthdate: '2006-01-10' },
+                        { id: 5, name: 'Carlos Díaz', email: 'cdiaz@itat.edu.ve', pass: '123456', role: 'pasante', supervisor_id: null, tutor_id: null, company: null, target_hours: 420, approved_hours: 0, cedula: 'V-28000111', mencion: 'Informática', average: '19.00', avatar: 'C', avatar_url: null, birthdate: '2004-08-30' },
+                        { id: 8, name: 'Ana Rivas', email: 'ana@itat.edu.ve', pass: '123456', role: 'pasante', supervisor_id: null, tutor_id: null, company: null, target_hours: 420, approved_hours: 0, cedula: 'V-27111222', mencion: 'Contabilidad', average: '18.00', avatar: 'A', avatar_url: null, birthdate: '2005-02-01' }
+                    ],
+                    logs: [
+                        { id: 1001, user_id: 3, date: '2025-11-20', start: '08:00', end: '16:00', activity: 'Instalación de servidor y configuración de red.', hours: '8.00', status: 'pending' },
+                        { id: 1003, user_id: 4, date: '2025-11-20', start: '10:00', end: '18:00', activity: 'Revisión y testing de interfaz de usuario.', hours: '8.00', status: 'pending' },
+                        { id: 1007, user_id: 8, date: '2025-11-21', start: '08:00', end: '12:00', activity: 'Declaración de IVA.', hours: '4.00', status: 'pending' }
+                    ], 
+                    companies: [
+                        { id: 101, name: 'Tech Solutions C.A.', rif: 'J-12345678-9', location: 'Caracas', contact: '0212-1111111', importance: 'alta', menciones_requeridas: ['Telemática', 'Informática'], cupo_disponible: 3 },
+                        { id: 102, name: 'Innovate Group', rif: 'J-98765432-1', location: 'Maracay', contact: '0243-2222222', importance: 'media', menciones_requeridas: ['Informática', 'Contabilidad'], cupo_disponible: 2 }
+                    ],
+                    // Menciones: lista editable por el administrador
+                    menciones: [
+                        { id: 201, name: 'Informática', required_hours: 420 },
+                        { id: 202, name: 'Telemática', required_hours: 420 },
+                        { id: 203, name: 'Contabilidad', required_hours: 420 }
+                    ],
+                    chats: [
+                        { id: 1, sender_id: 3, receiver_id: 6, message: 'Ingeniero, ¿podría revisar mi plan de tesis del Capítulo II?', timestamp: '2025-11-23T08:00:00Z' }
+                    ]
+                };
+            },
+
+            get() { 
+                const raw = localStorage.getItem(this.KEY);
+                if (!raw) {
+                    // Si no existe la DB en localStorage, sembrar datos por defecto inmediatamente
+                    const seedData = this.seed();
+                    localStorage.setItem(this.KEY, JSON.stringify(seedData));
+                    return seedData;
+                }
+                try {
+                    const db = JSON.parse(raw);
+                    // Asegurar estructura mínima (compatibilidad con DB antiguas)
+                    const seedData = this.seed();
+                    let changed = false;
+                    if (!db.menciones) { db.menciones = seedData.menciones || []; changed = true; }
+                    if (!db.companies) { db.companies = seedData.companies || []; changed = true; }
+                    if (!db.users) { db.users = seedData.users || []; changed = true; }
+                    if (!db.logs) { db.logs = seedData.logs || []; changed = true; }
+                    if (!db.chats) { db.chats = seedData.chats || []; changed = true; }
+                    if (changed) this.save(db);
+                    return db;
+                } catch (err) {
+                    console.error('Error parsing localStorage DB, re-seeding.', err);
+                    const seedData = this.seed();
+                    localStorage.setItem(this.KEY, JSON.stringify(seedData));
+                    return seedData;
+                }
+            },
+            save(data) { localStorage.setItem(this.KEY, JSON.stringify(data)); },
+            init() {
+                if (!localStorage.getItem(this.KEY)) {
+                    const seedData = this.seed();
+                    const logs = seedData.logs.filter(l => l.status === 'approved');
+                    seedData.users.forEach(u => {
+                        if (u.role === 'pasante') {
+                            const userLogs = logs.filter(l => l.user_id === u.id);
+                            const totalHours = userLogs.reduce((sum, log) => sum + parseFloat(log.hours), 0);
+                            u.approved_hours = totalHours;
+                        }
+                    });
+                    localStorage.setItem(this.KEY, JSON.stringify(seedData));
+                }
+            },
+            query(table, filterFn = null) {
+                const db = this.get();
+                if (!db || !db[table]) return [];
+                return filterFn ? db[table].filter(filterFn) : db[table];
+            },
+            find(table, id) {
+                const db = this.get();
+                return db[table].find(item => item.id == id);
+            },
+            insert(table, item) {
+                const db = this.get();
+                item.id = this.generateUniqueId();
+                item.created_at = new Date().toISOString();
+                db[table].push(item);
+                this.save(db);
+                return item;
+            },
+            update(table, id, updates) {
+                const db = this.get();
+                const index = db[table].findIndex(i => i.id == id);
+                if (index !== -1) {
+                    db[table][index] = { ...db[table][index], ...updates };
+                    this.save(db);
+                    return true;
+                }
+                return false;
+            }
+        };
+
+        /**
+         * =============================================================================
+         * CAPA DE LÓGICA DE NEGOCIO (vProducción)
+         * =============================================================================
+         */
+        const LogicLayer = {
+             
+            login(email, password) {
+                const users = DataLayer.query('users');
+                const user = users.find(u => u.email === email && u.pass === password);
+                if (user) {
+                    DataLayer.update('users', user.id, { lastLogin: new Date().toISOString() });
+                }
+                return user || null;
+            },
+            
+            requestPasswordReset(email) {
+                const user = DataLayer.query('users', u => u.email.toLowerCase() === email.toLowerCase())[0];
+                if (user) {
+                    return { success: true, user: user };
+                } else {
+                    return { success: false };
+                }
+            },
+
+            handleImageUpload(file, userId) {
+                return new Promise((resolve, reject) => {
+                    if (!file) return reject('No se seleccionó ningún archivo.');
+                    if (!file.type.startsWith('image/')) return reject('El archivo debe ser una imagen.');
+                    if (file.size > 2 * 1024 * 1024) return reject('La imagen no puede pesar más de 2MB.');
+
+                    const reader = new FileReader();
+                    reader.readAsDataURL(file);
+                    reader.onload = () => {
+                        const dataUrl = reader.result;
+                        const success = DataLayer.update('users', userId, { avatar_url: dataUrl });
+                        if (success) {
+                            resolve(dataUrl);
+                        } else {
+                            reject('Error al guardar la imagen en la base de datos.');
+                        }
+                    };
+                    reader.onerror = (error) => reject('Error al leer el archivo.');
+                });
+            },
+
+            // --- Algoritmo de Asignación Automática ---
+            runAutomaticAssignment() {
+                const unassignedStudents = DataLayer.query('users', u => u.role === 'pasante' && !u.company);
+                let availableCompanies = DataLayer.query('companies', c => c.cupo_disponible > 0);
+                
+                // 1. Ordenar estudiantes por promedio (descendente)
+                const sortedStudents = unassignedStudents.sort((a, b) => parseFloat(b.average) - parseFloat(a.average));
+                
+                const assignmentsLog = [];
+                const unassignedLog = [];
+                
+                const getPrestigeScore = (importance) => {
+                    if (importance === 'alta') return 3;
+                    if (importance === 'media') return 2;
+                    return 1;
+                };
+
+                // 2. Iterar por cada estudiante (del mejor al peor)
+                for (const student of sortedStudents) {
+                    // 3. Encontrar empresas que lo acepten (por mención y cupo)
+                    const qualifiedCompanies = availableCompanies.filter(c => 
+                        c.cupo_disponible > 0 && 
+                        c.menciones_requeridas.includes(student.mencion)
+                    );
+                    
+                    if (qualifiedCompanies.length === 0) {
+                        unassignedLog.push(student);
+                        continue;
+                    }
+                    
+                    // 4. Ordenar empresas calificadas por prestigio (descendente)
+                    qualifiedCompanies.sort((a, b) => getPrestigeScore(b.importance) - getPrestigeScore(a.importance));
+                    const bestCompany = qualifiedCompanies[0];
+                    
+                    // 5. Realizar la asignación
+                    
+                    // Asignar supervisor de esa empresa
+                    const supervisor = DataLayer.query('users', u => u.role === 'supervisor' && !u.is_tutor && u.company === bestCompany.name)[0];
+                    // Asignar tutor académico (lógica de balanceo de carga)
+                    const tutor = this.assignTutor();
+
+                    DataLayer.update('users', student.id, {
+                        company: bestCompany.name,
+                        supervisor_id: supervisor ? supervisor.id : null,
+                        tutor_id: tutor ? tutor.id : null
+                    });
+
+                    // Actualizar el cupo de la empresa (se hace en la variable local primero para la iteración)
+                    const companyIndex = availableCompanies.findIndex(c => c.id === bestCompany.id);
+                    if (companyIndex !== -1) {
+                        availableCompanies[companyIndex].cupo_disponible -= 1;
+                        DataLayer.update('companies', bestCompany.id, { cupo_disponible: availableCompanies[companyIndex].cupo_disponible });
+                    }
+
+                    assignmentsLog.push({ student: student.name, company: bestCompany.name, tutor: tutor ? tutor.name : 'N/A' });
+                }
+                
+                // 6. Recargar la lista de tutores de la DB para reflejar los cambios en assigned_count
+                LogicLayer.tutorsCache = DataLayer.query('users', u => u.role === 'supervisor' && u.is_tutor);
+
+                return { assignmentsMade: assignmentsLog, unassignedStudents: unassignedLog.map(s => s.name) };
+            },
+
+            // --- Lógica de Tutoría ---
+            // Selecciona dinámicamente un tutor académico (is_tutor === true) con la menor carga (assigned_count)
+            assignTutor() {
+                const tutors = DataLayer.query('users', u => u.role === 'supervisor' && u.is_tutor);
+                if (!tutors || tutors.length === 0) return null;
+
+                // Ordenar por assigned_count ascendente
+                tutors.sort((a, b) => (a.assigned_count || 0) - (b.assigned_count || 0));
+                const selected = tutors[0];
+
+                // Actualizar contador en la base de datos
+                DataLayer.update('users', selected.id, { assigned_count: (selected.assigned_count || 0) + 1 });
+
+                // Devolver la versión actualizada
+                return DataLayer.find('users', selected.id);
+            },
+
+            // --- Lógica de búsqueda y filtrado ---
+            searchUsers(users, filters) {
+                let filtered = users.filter(user => {
+                    const searchTerm = filters.term.toLowerCase();
+                    const nameMatch = user.name.toLowerCase().includes(searchTerm);
+                    const emailMatch = user.email.toLowerCase().includes(searchTerm);
+                    
+                    const roleMatch = filters.role === 'all' || user.role === filters.role;
+                    
+                    const mentionMatch = filters.mencion === 'all' || user.mencion === filters.mencion;
+
+                    // Filtrado por promedio (solo aplica a pasantes)
+                    const average = parseFloat(user.average);
+                    const min = parseFloat(filters.notaMin || 0);
+                    const max = parseFloat(filters.notaMax || 20);
+                    
+                    const notaMatch = (user.role !== 'pasante') || (average >= min && average <= max);
+                    
+                    return (nameMatch || emailMatch) && roleMatch && mentionMatch && notaMatch;
+                });
+
+                // Ordenar: Nombre por defecto
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+                return filtered;
+            }
+            ,
+            calculateAverage(arr) {
+                if (!Array.isArray(arr) || arr.length === 0) return 0;
+                let sum = 0, count = 0;
+                arr.forEach(u => {
+                    const v = parseFloat(u.average);
+                    if (!isNaN(v)) { sum += v; count++; }
+                });
+                return count === 0 ? 0 : (sum / count);
+            },
+            exportToCSV(data) {
+                if (!Array.isArray(data) || data.length === 0) return '';
+                const keys = Object.keys(data[0]);
+                const escape = (v) => '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"';
+                const header = keys.join(',');
+                const rows = data.map(row => keys.map(k => escape(row[k])).join(','));
+                return [header].concat(rows).join('\n');
+            },
+            exportToPDF(data, title = 'Reporte') {
+                try {
+                    const headers = Object.keys(data[0]);
+                    const rows = data.map(r => headers.map(h => r[h]));
+
+                    // jspdf + autotable UMD expone `jspdf` global con `jsPDF`
+                    const doc = new jspdf.jsPDF();
+                    doc.setFontSize(12);
+                    doc.text(title, 14, 20);
+                    doc.autoTable({
+                        startY: 26,
+                        head: [headers],
+                        body: rows,
+                        styles: { fontSize: 9 }
+                    });
+                    doc.save(`${title}.pdf`);
+                } catch (err) {
+                    console.error('Error exportando PDF', err);
+                    alert('No se pudo generar el PDF. Revisa la consola para más detalles.');
+                }
+            }
+        };
+
+        /**
+         * =============================================================================
+         * CAPA DE PRESENTACIÓN (UI/UX - vProducción)
+         * =============================================================================
+         */
+        const App = {
+            currentUser: null,
+            adminSection: 'overview',
+            currentChatRecipient: null,
+            showingMoreFeatures: false,
+            init() {
+                console.log('App.init start');
+                try {
+                    DataLayer.init();
+                    const session = sessionStorage.getItem('itat_session_prod');
+                    if (session) {
+                        this.currentUser = JSON.parse(session);
+                        this.renderDashboard();
+                    } else {
+                        this.renderHomePage();
+                    }
+                } catch (err) {
+                    console.error('Error en App.init', err);
+                    alert('Error en App.init: ' + (err && err.message ? err.message : err));
+                }
+            },
+            
+            // --- VISTAS GENERALES ---
+            renderHomePage() {
+                this.showingMoreFeatures = false;
+                document.getElementById('app').innerHTML = `
+                    <div class="flex flex-col min-h-screen bg-base-900 text-white">
+                        <nav class="bg-base-900/70 backdrop-blur-md sticky top-0 z-50 border-b border-primary-800">
+                            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 bg-primary-600 text-white rounded-lg flex items-center justify-center font-extrabold text-xl shadow-lg shadow-primary-500/30 transform hover:scale-110 transition duration-300">⚡️</div>
+                                    <h1 class="font-extrabold text-2xl text-white">PasantConnect</h1>
+                                </div>
+                                <div>
+                                    <button onclick="App.renderLogin()" class="bg-accent-500 hover:bg-accent-600 text-white font-bold py-2 px-6 rounded-lg transition shadow-lg shadow-accent-500/30 transform hover:scale-[1.03]">
+                                        Acceder <i class="fa-solid fa-arrow-right-to-bracket ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </nav>
+                        
+                        <main class="flex-1">
+                            <div class="hero-background text-center py-20 md:py-32">
+                                <div class="max-w-4xl mx-auto px-4">
+                                    <h2 class="text-xs font-bold uppercase tracking-[0.3em] text-primary-200 mb-4 animate-fade-in-up transform-gpu">GESTIÓN INTELIGENTE DE PASANTÍAS</h2>
+                                    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight animate-fade-in-up transform-gpu" style="animation-delay: 0.1s;">Conecta. Certifica. <span class="text-accent-500">Transforma.</span></h1>
+                                    <p class="text-xl md:text-2xl text-primary-200 mb-10 animate-fade-in-up transform-gpu" style="animation-delay: 0.2s;">La plataforma digital del ITAT que simplifica, automatiza y asegura la gestión de tu proceso de pasantía.</p>
+                                    <button onclick="App.renderLogin()" class="bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 px-8 rounded-xl transition shadow-xl shadow-primary-500/40 text-lg animate-fade-in-up transform-gpu transform hover:scale-[1.03]" style="animation-delay: 0.3s;">
+                                        Comenzar Ahora <i class="fa-solid fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <section id="features" class="py-20 bg-base-800">
+                                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                                    <h2 class="text-4xl font-extrabold text-white text-center mb-16">Características Clave</h2>
+                                    
+                                    <div id="features-set-1" class="feature-grid grid md:grid-cols-3 gap-8 active">
+                                        ${this.renderFeatureCard('fa-chart-pie', 'Dashboard Personalizado', 'Ve tu progreso, horas certificadas y metas restantes en un panel claro y enfocado en tu rol.')}
+                                        ${this.renderFeatureCard('fa-pen-to-square', 'Bitácora Digital y Chat', 'Registra tu bitácora diaria, chatea con tu tutor y observa tu progreso de horas en tiempo real.')}
+                                        ${this.renderFeatureCard('fa-user-tie', 'Validación Empresarial', 'Supervisores reciben notificaciones y aprueban jornadas con un clic, usando una firma digital válida.')}
+                                        ${this.renderFeatureCard('fa-chalkboard-user', 'Seguimiento de Tutoría', 'Tutores académicos monitorean el avance de todos sus pasantes asignados y gestionan la comunicación.')}
+                                    </div>
+                                    <div id="features-set-2" class="feature-grid grid md:grid-cols-3 gap-8" style="display: none;">
+                                        ${this.renderFeatureCard('fa-sitemap', 'Asignación Inteligente', 'El sistema asigna pasantes a empresas basado en promedio, prestigio y mención, optimizando la colocación.')}
+                                        ${this.renderFeatureCard('fa-file-pdf', 'Reportes PDF y CSV', 'Descargue listas filtradas de usuarios en PDF o CSV para auditoría y control de gestión.')}
+                                        ${this.renderFeatureCard('fa-shield-halved', 'Perfiles y Seguridad', 'Suba su foto de perfil, gestione su cuenta y confíe en un sistema basado en roles seguros.')}
+                                    </div>
+                                    <div class="text-center mt-16">
+                                        <button id="toggle-features-btn" onclick="App.toggleFeatures()" class="text-primary-200 hover:text-white transition font-medium text-lg flex items-center mx-auto gap-2">
+                                            Ver todas las características <i class="fa-solid fa-chevron-down ml-1" id="features-chevron"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
+                            
+                            <section id="faq" class="py-20 bg-base-900">
+                                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                                    <h2 class="text-4xl font-extrabold text-white text-center mb-12">Preguntas Frecuentes</h2>
+                                    <div class="space-y-6">
+                                        ${this.renderFaqItem('¿Qué hago si olvido mi contraseña?', 'En la pantalla de acceso, haz clic en "¿Olvidaste tu contraseña?" e introduce tu correo institucional. Recibirás un correo con instrucciones para restablecerla.')}
+                                        ${this.renderFaqItem('¿Cómo se calcula el progreso de mis horas?', 'Tu progreso se calcula dividiendo tus Horas Aprobadas por tu Supervisor entre las Horas Totales Requeridas (420h por defecto).')}
+                                        ${this.renderFaqItem('Soy Supervisor, ¿dónde valido la jornada de un pasante?', 'Debes ir al Dashboard Empresarial. En la sección "Requerimientos de Validación" encontrarás todas las bitácoras pendientes de tu firma.')}
+                                        ${this.renderFaqItem('¿Qué sucede si no me asignan empresa?', 'Si el algoritmo no logra asignarte, serás contactado por el Departamento de Pasantías para una asignación manual o para discutir opciones de empresas externas.')}
+                                    </div>
+                                </div>
+                            </section>
+
+                        </main>
+                        
+                        <footer class="bg-dark border-t border-primary-800 py-8 text-center text-primary-200 text-sm">
+                            <div class="max-w-7xl mx-auto px-4">
+                                <p>&copy; ${new Date().getFullYear()} PasantConnect - Instituto Técnico de Adiestramiento para el Trabajo (ITAT).</p>
+                                <p class="mt-2">Todos los derechos reservados.</p>
+                            </div>
+                        </footer>
+                    </div>
+                `; 
+            },
+            renderFeatureCard(icon, title, text) {
+                return `
+                    <div class="bg-base-900 rounded-3xl p-8 border border-base-700 shadow-xl card-3d">
+                        <div class="w-16 h-16 bg-primary-600 text-white rounded-xl flex items-center justify-center text-3xl mb-6 shadow-lg shadow-primary-500/30">
+                            <i class="fa-solid ${icon}"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-3">${title}</h4>
+                        <p class="text-primary-200">${text}</p>
+                    </div>
+                `;
+            },
+            renderFaqItem(question, answer) {
+                return `
+                    <details class="faq-item card-3d">
+                        <summary>${question}</summary>
+                        <div class="faq-content">
+                            <p>${answer}</p>
+                        </div>
+                    </details>
+                `;
+            },
+            toggleFeatures() {
+                this.showingMoreFeatures = !this.showingMoreFeatures;
+                const set1 = document.getElementById('features-set-1');
+                const set2 = document.getElementById('features-set-2');
+                const btn = document.getElementById('toggle-features-btn');
+                const chevron = document.getElementById('features-chevron');
+
+                if (this.showingMoreFeatures) {
+                    set1.classList.remove('active');
+                    set1.classList.add('inactive');
+                    chevron.classList.add('rotate-180');
+                    setTimeout(() => {
+                        set1.style.display = 'none';
+                        set2.style.display = 'grid';
+                        set2.classList.remove('inactive');
+                        set2.classList.add('active');
+                        btn.innerHTML = `Ver menos características <i class="fa-solid fa-chevron-up ml-1" id="features-chevron"></i>`;
+                    }, 300); // Espera a que termine el fade-out
+                } else {
+                    set2.classList.remove('active');
+                    set2.classList.add('inactive');
+                    chevron.classList.remove('rotate-180');
+                    setTimeout(() => {
+                        set2.style.display = 'none';
+                        set1.style.display = 'grid';
+                        set1.classList.remove('inactive');
+                        set1.classList.add('active');
+                        btn.innerHTML = `Ver todas las características <i class="fa-solid fa-chevron-down ml-1" id="features-chevron"></i>`;
+                    }, 300); // Espera a que termine el fade-out
+                }
+            },
+
+            // --- VISTAS DE UTILIDAD ---
+            showNotification(message, type = 'success') {
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: type,
+                    title: message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseleave', Swal.resumeTimer)
+                    }
+                });
+            },
+            
+            showSecurityModal(type) {
+                const content = {
+                    dataPrivacy: {
+                        title: 'Política de Privacidad de Datos',
+                        html: `
+                            <p class="text-left mb-4">PasantConnect garantiza la confidencialidad de tu información personal y académica. Solo el personal autorizado (Administradores y Tutores) tiene acceso a tus datos para fines estrictamente relacionados con tu pasantía.</p>
+                            <ul class="list-disc list-inside text-left space-y-2 text-sm">
+                                <li><strong>Uso:</strong> Tus datos se usan para asignación de pasantías, seguimiento de horas y comunicación directa con tu supervisor/tutor.</li>
+                                <li><strong>Seguridad:</strong> Utilizamos cifrado estándar de la industria para proteger la base de datos.</li>
+                                <li><strong>Consentimiento:</strong> Al usar la plataforma, consientes el uso de tus datos bajo estos términos.</li>
+                            </ul>
+                        `
+                    },
+                    habeasData: {
+                        title: 'Derecho a Rectificación (Habeas Data)',
+                        html: `
+                            <p class="text-left mb-4">Tienes derecho a solicitar la revisión, actualización o rectificación de cualquier dato personal que consideres incorrecto o desactualizado.</p>
+                            <ul class="list-disc list-inside text-left space-y-2 text-sm">
+                                <li><strong>Solicitud:</strong> Debes enviar un correo al Departamento de Pasantías solicitando la rectificación.</li>
+                                <li><strong>Acceso:</strong> Puedes acceder y modificar tu perfil en cualquier momento, en cumplimiento con el Artículo 28 (Habeas Data) de la CRBV.</li>
+                            </ul>
+                        `
+                    }
+                };
+                Swal.fire({
+                    title: `<i class="fa-solid fa-shield-halved text-primary-600 mr-2"></i> ${content[type].title}`,
+                    html: content[type].html,
+                    width: 600,
+                    confirmButtonText: 'Entendido',
+                    confirmButtonColor: '#4f46e5',
+                });
+            },
+
+            // --- NUEVO: Login Moderno 3D ---
+            renderLogin() {
+                document.getElementById('app').innerHTML = `
+                    <div class="min-h-screen bg-base-100 flex items-center justify-center p-4 lg:p-12">
+                        <button onclick="App.renderHomePage()" class="absolute top-6 left-6 z-20 text-gray-500 bg-white/50 backdrop-blur-sm h-10 w-10 rounded-full hover:bg-white/80 transition" title="Volver a Inicio">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <div class="w-full max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 login-container-3d">
+                            
+                            <div class="hidden lg:block p-12 bg-primary-900 login-graphic-3d rounded-3xl text-white relative overflow-hidden">
+                                <div class="absolute -top-16 -left-16 w-48 h-48 border-4 border-primary-700 rounded-full opacity-50 animate-spin-slow"></div>
+                                <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-primary-700 rounded-full opacity-20"></div>
+                                
+                                <div class="relative z-10 h-full flex flex-col justify-center">
+                                    <h2 id="login-greeting" class="text-4xl font-extrabold mb-4 animate-slide-in-left transform-gpu">¡Hola!</h2>
+                                    <p class="text-lg text-primary-200 mb-8 animate-slide-in-left transform-gpu" style="animation-delay: 0.1s;">Bienvenido al portal de gestión de pasantías ITAT.</p>
+                                    
+                                    <ul class="space-y-4 text-left animate-slide-in-left transform-gpu" style="animation-delay: 0.2s;">
+                                        <li class="flex items-start gap-3">
+                                            <i class="fa-solid fa-shield-halved mt-1 text-accent-500 text-xl flex-shrink-0"></i>
+                                            <span class="text-primary-100">Acceso seguro con autenticación de rol (Pasante, Supervisor, Administrador).</span>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <i class="fa-solid fa-chart-line mt-1 text-accent-500 text-xl flex-shrink-0"></i>
+                                            <span class="text-primary-100">Seguimiento en tiempo real de tus horas y bitácoras.</span>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <i class="fa-solid fa-bolt mt-1 text-accent-500 text-xl flex-shrink-0"></i>
+                                            <span class="text-primary-100">Validación rápida por tu supervisor empresarial.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgUHJvIDYuNC4wIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZmEucHJvIC0gTGljZW5zZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tL2xpY2Vuc2UgKENvbW1lcmNpYWwgTGljZW5zZSkiIC0tPjxwYXRoIGZpbGw9IiNmOWY5ZjkiIGQ9Ik00MjQgMjQ4QzQxNy43IDI0OCAzMTEuMyA0NDguNSA0MDcuNiA0MTkuM0M0NTcuOCAzNzUuOSAyNzEuNiA1NC4xMjkgMzM2IDIyNC4xQzQ3OS42IDIzNi42IDQyNCAyNDggNDI0IDI0OFoiLz48cGF0aCBmaWxsPSIjZjhmOGY4IiBkPSJNMzYwIDI0OGM2LjMwOC05NC41LTMxOS4yLTExOC40LTQ4LTIzLjM3Yy02LjMwOCA5NC41IDMxOS4yIDExOC40IDQ4IDI0LjA5em0tNDAgMTYwYzAtMzYgLTI2LjggLTk2IC0xMjAtOTZjLTEzLjIgMCAtNDcuMiAzLjYgLTcyIDQtMy45MSAzNy44IDMzLjEgOTIgMTQ4IDExMmM3LjkgLTM1Ljg3IDY0LTIyIDY0LTE1LjYzeiIvPjxwYXRoIGZpbGw9IiNmOWY5ZjkiIGQ9Ik0xMjggMTkyYy01Mi41MSAyLjQ4LTEyMS4zIDQ5LjE5IC02NCA5OS41Yy01Ny4zLTEzLjI5IDAgLTMxLjE2IDY0LTk5LjV6bS0zMiAzMzZjLTkuODItMy40NCAtNDctMTYgLTY0LTQ4Yy0zMi4xIDAtNDcuMiAzLjYgLTc2IDRtMTYwIDBoMGMtNC4yLTguOTQgLTguOTgtMTcuNzYgLTE0Ljg4LTI2Ljg3Yy0yLjA5LTMuMjYgLTMuNTEtNi42NSAtNS4zOC0xMC4yem0tNDAgNzZjLTkuMDkgMS4yOSAtMTguNDEgMi4wOSAtMjguMDYgMi4wOWMtMTcuMTggMCAtMzQuMDgtMS44NyAtNTAuMjktNS40YzM1LjI3IDAgNjYuMjUtMTIuMTkgNzguMzYtMjkuNjV6bTU2LTExMmM0LjA1LTYuNzkgOS4yMS0xMy41OSAxNi0xOS44MWg4YzMyLjggMTYgOTYgNzMuNzEgOTYgMTQ4YzAgMTkuMTEtMy42IDI3LjIxLTggMjEuNTd6Ii8+PC9zdmc+" alt="ITAT Logo Abstract" class="absolute bottom-0 right-0 w-48 h-48 opacity-20">
+                            </div>
+
+                            <div class="p-8 sm:p-12 md:p-16 lg:p-20 flex flex-col justify-center">
+                                <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡️</text></svg>" alt="Logo" class="w-12 h-12 mb-4">
+                                <h2 class="text-3xl font-extrabold text-dark mb-2">Iniciar Sesión</h2>
+                                <p class="text-gray-500 mb-8">Ingresa tus credenciales institucionales.</p>
+                                
+                                <form onsubmit="event.preventDefault(); App.handleLogin()" class="space-y-6">
+                                    <div>
+                                        <label for="email" class="block text-sm font-semibold text-dark mb-2">Correo Electrónico</label>
+                                        <input type="email" id="login-email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-primary-500 focus:border-primary-500 transition" required placeholder="tu.correo@itat.edu.ve">
+                                    </div>
+                                    <div>
+                                        <label for="password" class="block text-sm font-semibold text-dark mb-2">Contraseña</label>
+                                        <input type="password" id="login-password" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-primary-500 focus:border-primary-500 transition" required placeholder="••••••••">
+                                    </div>
+                                    <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-primary-500/30 transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-primary-300">
+                                        Acceder al Portal <i class="fa-solid fa-right-to-bracket ml-2"></i>
+                                    </button>
+                                </form>
+                                
+                                <div class="mt-8 text-center text-sm">
+                                    <button onclick="App.renderResetPassword()" class="font-medium text-primary-600 hover:underline">¿Olvidaste tu contraseña?</button>
+                                </div>
+                                <div class="mt-4 text-center text-xs text-gray-500 space-x-4">
+                                    <button onclick="App.showSecurityModal('dataPrivacy')" class="hover:underline">Privacidad de Datos</button>
+                                    <span>|</span>
+                                    <button onclick="App.showSecurityModal('habeasData')" class="hover:underline">Habeas Data</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                const hour = new Date().getHours();
+                let greeting = "¡Hola!";
+                if (hour < 12) greeting = "¡Buenos Días!";
+                else if (hour < 18) greeting = "¡Buenas Tardes!";
+                else greeting = "¡Buenas Noches!";
+                setTimeout(() => { 
+                    const el = document.getElementById('login-greeting'); 
+                    if(el) el.innerText = greeting; 
+                }, 0);
+            },
+            renderResetPassword() {
+                document.getElementById('app').innerHTML = `
+                    <div class="min-h-screen bg-gradient-to-br from-primary-900 to-primary-700 flex items-center justify-center p-4 relative overflow-hidden">
+                        <button onclick="App.renderLogin()" class="absolute top-6 left-6 z-20 text-white bg-white/10 backdrop-blur-sm h-10 w-10 rounded-full hover:bg-white/20 transition" title="Volver al Login">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <div class="absolute inset-0 opacity-10">
+                            <svg width="100%" height="100%" class="animate-spin-slow"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="#6366f1" stroke-width="1.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"></rect></svg>
+                        </div>
+                        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-10 relative z-10 animate-fade-in-up transform-gpu">
+                            <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡️</text></svg>" alt="Logo" class="w-12 h-12 mb-4 mx-auto">
+                            <h2 class="text-3xl font-extrabold text-dark text-center mb-2">Recuperar Contraseña</h2>
+                            <p class="text-gray-500 text-center mb-8">Ingresa tu correo institucional. Te enviaremos un enlace para restablecer tu clave.</p>
+                            
+                            <form onsubmit="event.preventDefault(); App.handlePasswordReset()" class="space-y-6">
+                                <div>
+                                    <label for="reset-email" class="block text-sm font-semibold text-dark mb-2">Correo Electrónico</label>
+                                    <input type="email" id="reset-email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-primary-500 focus:border-primary-500 transition" required placeholder="tu.correo@itat.edu.ve">
+                                </div>
+                                <button type="submit" class="w-full bg-accent-500 hover:bg-accent-600 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-accent-500/30 transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-accent-300">
+                                    Enviar Enlace <i class="fa-solid fa-paper-plane ml-2"></i>
+                                </button>
+                            </form>
+                            
+                            <div class="mt-6 text-center text-sm">
+                                <button onclick="App.renderLogin()" class="font-medium text-primary-600 hover:underline">Recordé mi contraseña</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            // --- VISTA DASHBOARD PRINCIPAL ---
+            renderDashboard() {
+                if (!this.currentUser) return this.renderLogin();
+                
+                const user = this.currentUser;
+                const roleLabel = {
+                    admin: 'Super Administrador ITAT',
+                    supervisor: user.is_tutor ? 'Tutor Académico ITAT' : 'Supervisor Empresarial',
+                    pasante: 'Pasante Certificado'
+                }[user.role];
+                
+                let mainContent = '';
+                if (user.role === 'pasante') {
+                    mainContent = this.viewPasanteDashboard(user);
+                } else if (user.role === 'supervisor') {
+                    mainContent = user.is_tutor ? this.viewTutorAcademico(user) : this.viewSupervisorEmpresarial(user);
+                } else if (user.role === 'admin') {
+                    mainContent = this.viewAdminPanel(user);
+                }
+
+                document.getElementById('app').innerHTML = `
+                    <nav class="bg-white border-b border-primary-100 shadow-lg sticky top-0 z-50">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <button onclick="App.renderHomePage()" title="Volver a Inicio" class="w-10 h-10 text-sm bg-gray-100 text-gray-600 hover:bg-primary-100 hover:text-primary-600 rounded-full transition font-bold transform hover:scale-105">
+                                    <i class="fa-solid fa-home"></i>
+                                </button>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 bg-primary-600 text-white rounded-lg flex items-center justify-center font-extrabold text-xl shadow-lg shadow-primary-500/30 transform hover:scale-110 transition duration-300">⚡️</div>
+                                    <div>
+                                        <h1 class="font-extrabold text-2xl leading-none text-primary-900">PasantConnect</h1>
+                                        <p class="text-[10px] text-gray-500 tracking-wider font-medium">${roleLabel}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="text-right hidden sm:block">
+                                    <p class="font-semibold text-dark">${user.name}</p>
+                                    <p class="text-xs text-gray-500">${user.email}</p>
+                                </div>
+                                
+                                <button onclick="App.viewMessages()" title="Mensajería" class="relative w-10 h-10 bg-gray-100 text-gray-600 hover:bg-primary-100 hover:text-primary-600 rounded-full transition transform hover:scale-105">
+                                    <i class="fa-solid fa-comments"></i>
+                                    <span class="absolute top-0 right-0 block h-3 w-3 rounded-full ring-2 ring-white bg-accent-500"></span>
+                                </button>
+
+                                <button onclick="App.viewProfile()" title="Mi Perfil" class="w-10 h-10 bg-primary-600 text-white rounded-full flex items-center justify-center font-extrabold text-lg shadow-md shadow-primary-500/30 transform hover:scale-105 transition duration-300">
+                                    ${this.renderAvatar(user, 'w-10 h-10 text-lg')}
+                                </button>
+                                
+                                <button onclick="App.handleLogout()" title="Cerrar Sesión" class="w-10 h-10 text-sm bg-red-100 text-red-600 hover:bg-red-200 rounded-full transition transform hover:scale-105">
+                                    <i class="fa-solid fa-right-from-bracket"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </nav>
+                    
+                    <main class="flex-1 max-w-7xl mx-auto p-4 sm:px-6 lg:px-8 py-10">
+                        ${mainContent}
+                    </main>
+                    
+                    <footer class="bg-gray-50 border-t border-primary-100 py-4 text-center text-gray-500 text-xs mt-auto">
+                        <p>&copy; ${new Date().getFullYear()} PasantConnect IA - Desarrollado para el ITAT.</p>
+                    </footer>
+                `;
+                // Inicializar gráficos si es necesario
+                if (user.role === 'pasante' || (user.role === 'supervisor' && user.is_tutor)) {
+                    this.initCharts();
+                }
+            },
+
+            // --- VISTA PASANTE ---
+            viewPasanteDashboard(user) {
+                const percentage = ((parseFloat(user.approved_hours) || 0) / (user.target_hours || 420)) * 100;
+                const logs = DataLayer.query('logs', l => l.user_id === user.id).sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                const supervisor = user.supervisor_id ? DataLayer.find('users', user.supervisor_id) : null;
+                const tutor = user.tutor_id ? DataLayer.find('users', user.tutor_id) : null;
+                
+                return `
+                    <div class="bg-white rounded-2xl shadow-xl p-8 border border-primary-100 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary-200 rounded-full opacity-10 transform translate-x-1/2 -translate-y-1/2"></div>
+                        <div class="relative z-10">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b border-primary-100 pb-4">
+                                <h2 class="text-3xl font-extrabold text-primary-800">EXPEDIENTE DE PASANTÍA</h2>
+                                <p class="text-sm text-gray-500">Actualizado: ${moment().format('DD/MM/YYYY hh:mm A')}</p>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                                <div class="flex flex-col items-center">
+                                    <div class="relative w-48 h-48">
+                                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                            <circle class="text-primary-100 stroke-current" stroke-width="8" cx="50" cy="50" r="45" fill="transparent"></circle>
+                                            <circle class="progress-bar-fill stroke-current" stroke-width="10" stroke-linecap="round" cx="50" cy="50" r="45" fill="transparent" style="stroke-dasharray: 282.74; stroke-dashoffset: ${282.74 - (282.74 * percentage / 100)}; transition: stroke-dashoffset 1.5s ease-out; stroke: #4f46e5;"></circle>
+                                        </svg>
+                                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                            <span class="text-4xl font-extrabold text-primary-800">${percentage.toFixed(1)}%</span>
+                                            <span class="text-sm text-gray-500">Completado</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 text-center">
+                                        <p class="text-2xl font-bold text-dark">${(parseFloat(user.approved_hours) || 0).toFixed(2)} / ${user.target_hours || 420} hrs</p>
+                                        <p class="text-sm text-gray-500">Horas Aprobadas / Requeridas</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="bg-blue-50 p-4 rounded-xl border-l-4 border-blue-500 shadow-md">
+                                        <p class="text-sm font-semibold text-blue-700">Empresa Asignada</p>
+                                        <p class="text-xl font-bold text-dark">${user.company || 'PENDIENTE DE ASIGNACIÓN'}</p>
+                                    </div>
+                                    <div class="bg-green-50 p-4 rounded-xl border-l-4 border-green-500 shadow-md">
+                                        <p class="text-sm font-semibold text-green-700">Mención</p>
+                                        <p class="text-xl font-bold text-dark">${user.mencion}</p>
+                                    </div>
+                                    <button onclick="App.modalLogHours()" class="w-full bg-accent-500 hover:bg-accent-600 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-accent-500/30 flex items-center justify-center gap-2 transform hover:scale-[1.01]">
+                                        <i class="fa-solid fa-calendar-plus"></i> Registrar Jornada
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 grid lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-1 space-y-6">
+                            <div class="bg-white p-6 rounded-2xl shadow-lg border border-primary-100 card-3d">
+                                <h3 class="font-extrabold text-xl text-primary-800 border-b border-primary-100 pb-3 mb-4 flex items-center gap-2"><i class="fa-solid fa-user-tie"></i> Mi Supervisor Empresarial</h3>
+                                <div class="space-y-4">
+                                    ${supervisor ? this.renderContactCard(supervisor) : '<p class="text-gray-500 text-sm">Aún no tienes un supervisor asignado.</p>'}
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-lg border border-primary-100 card-3d">
+                                <h3 class="font-extrabold text-xl text-primary-800 border-b border-primary-100 pb-3 mb-4 flex items-center gap-2"><i class="fa-solid fa-chalkboard-user"></i> Mi Tutor Académico</h3>
+                                <div class="space-y-4">
+                                    ${tutor ? this.renderContactCard(tutor) : '<p class="text-gray-500 text-sm">Aún no tienes un tutor asignado.</p>'}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="lg:col-span-2">
+                            <h3 class="font-extrabold text-2xl text-dark mb-6 flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-primary-500"></i> Historial de Jornadas (${logs.length})</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                                ${logs.length ? logs.map(log => `
+                                    <div class="bg-white p-5 rounded-2xl border-l-4 ${log.status === 'approved' ? 'border-green-500' : log.status === 'rejected' ? 'border-accent-500' : 'border-primary-500'} shadow-md hover:shadow-xl transition transform hover:translate-y-[-3px] card-3d">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <div class="font-extrabold text-lg text-primary-800">${moment(log.date).format('DD MMM YYYY')}</div>
+                                            <span class="text-xs px-3 py-1 rounded-full font-bold capitalize ${log.status === 'approved' ? 'bg-green-100 text-green-800' : log.status === 'rejected' ? 'bg-accent-100 text-accent-800' : 'bg-primary-100 text-primary-800'}">${log.status}</span>
+                                        </div>
+                                        <p class="text-sm text-gray-700 mb-3 line-clamp-2">${log.activity}</p>
+                                        <div class="text-xs text-gray-500">
+                                            <span class="font-bold">${log.hours}</span> hrs | ${log.start} - ${log.end}
+                                        </div>
+                                    </div>
+                                `).join('') : '<div class="col-span-full bg-gray-100 p-6 rounded-xl text-center text-gray-500"><i class="fa-solid fa-file-alt mr-2"></i> No has registrado ninguna jornada aún.</div>'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            // --- VISTA SUPERVISOR EMPRESARIAL ---
+            viewSupervisorEmpresarial(user) {
+                const interns = DataLayer.query('users', u => u.role === 'pasante' && u.supervisor_id === user.id);
+                const pendingLogs = DataLayer.query('logs', l => {
+                    const intern = interns.find(i => i.id === l.user_id);
+                    return intern && l.status === 'pending';
+                });
+                
+                const totalHoursValidated = interns.reduce((sum, i) => sum + (parseFloat(i.approved_hours) || 0), 0).toFixed(2);
+                
+                let avgInternProgress = 0;
+                if (interns.length > 0) {
+                    const totalProgress = interns.reduce((sum, i) => {
+                        const progress = (parseFloat(i.approved_hours) || 0) / (i.target_hours || 420);
+                        return sum + progress;
+                    }, 0);
+                    avgInternProgress = (totalProgress / interns.length) * 100;
+                }
+
+                return `
+                    <h2 class="text-3xl font-extrabold text-primary-800 mb-6">DASHBOARD EMPRESARIAL <span class="text-base text-gray-500 font-medium">| ${user.company}</span></h2>
+                    
+                    <div class="grid md:grid-cols-4 gap-6">
+                        ${this.renderAdminMetric('Pasantes en Carga', interns.length, 'fa-user-group', 'primary')}
+                        ${this.renderAdminMetric('PENDIENTE de Firma', pendingLogs.length, 'fa-stamp', 'accent', pendingLogs.length > 0)}
+                        ${this.renderAdminMetric('Horas Certificadas', `${totalHoursValidated}h`, 'fa-shield-halved', 'green')}
+                        ${this.renderAdminMetric('Progreso Promedio', `${avgInternProgress.toFixed(1)}%`, 'fa-chart-line', 'blue')}
+                    </div>
+                    
+                    <div class="grid lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-white rounded-2xl shadow-xl border border-primary-100 overflow-hidden">
+                            <div class="bg-primary-700 p-5 flex justify-between items-center text-white">
+                                <h3 class="font-extrabold text-xl"><i class="fa-solid fa-clipboard-check mr-2"></i> REQUERIMIENTOS DE VALIDACIÓN</h3>
+                            </div>
+                            <div class="divide-y divide-primary-50">
+                                ${pendingLogs.length ? pendingLogs.map(log => {
+                                    const intern = interns.find(i => i.id === log.user_id);
+                                    return `
+                                        <div class="flex justify-between items-center p-4 hover:bg-primary-50 transition">
+                                            <div>
+                                                <p class="font-bold text-dark">${intern.name} (${log.hours}h)</p>
+                                                <p class="text-xs text-gray-600">${moment(log.date).format('DD/MM/YYYY')} - ${log.activity.substring(0, 50)}...</p>
+                                            </div>
+                                            <div class="flex gap-2">
+                                                <button onclick="App.handleLogValidation(${log.id}, 'approved')" title="Aprobar" class="bg-green-500 hover:bg-green-600 text-white p-2 rounded-full w-10 h-10 transition">
+                                                    <i class="fa-solid fa-check"></i>
+                                                </button>
+                                                <button onclick="App.handleLogValidation(${log.id}, 'rejected')" title="Rechazar" class="bg-red-500 hover:bg-red-600 text-white p-2 rounded-full w-10 h-10 transition">
+                                                    <i class="fa-solid fa-times"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('') : '<div class="p-6 text-center text-gray-500"><i class="fa-solid fa-check-circle mr-2"></i> No hay bitácoras pendientes de validación.</div>'}
+                            </div>
+                        </div>
+                        
+                        <div class="lg:col-span-1 bg-white rounded-2xl shadow-xl p-6 border border-primary-100">
+                            <h3 class="font-extrabold text-xl text-primary-800 mb-4 border-b pb-3"><i class="fa-solid fa-chart-bar mr-2"></i> Rendimiento de Pasantes</h3>
+                            <div class="h-64">
+                                <canvas id="supervisorHoursChart"></canvas>
+                            </div>
+                            <div class="mt-4 text-center text-sm text-gray-600">
+                                ${interns.length > 0 ? `<p>Total de ${interns.length} pasantes bajo tu supervisión.</p>` : '<p>Aún no tienes pasantes asignados.</p>'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // --- VISTA TUTOR ACADÉMICO ---
+            viewTutorAcademico(user) {
+                const assignedPasantes = DataLayer.query('users', u => u.tutor_id === user.id);
+                const pendingChats = DataLayer.query('chats', c => c.receiver_id === user.id).length > 2;
+                
+                return `
+                    <h2 class="text-3xl font-extrabold text-primary-800 mb-6">DASHBOARD TUTORÍA <span class="text-base text-gray-500 font-medium">| ${user.company}</span></h2>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        ${this.renderAdminMetric('Pasantes Asignados', assignedPasantes.length, 'fa-users-cog', 'blue')}
+                        ${this.renderAdminMetric('Seguimientos Activos', assignedPasantes.length, 'fa-file-alt', 'primary')}
+                        ${this.renderAdminMetric('Promedio General', LogicLayer.calculateAverage(assignedPasantes).toFixed(2), 'fa-graduation-cap', 'green')}
+                        <div onclick="App.viewTutorPasantes()" class="cursor-pointer">
+                            ${this.renderAdminMetric('Ver Lista', '<i class="fa-solid fa-arrow-right-to-bracket"></i>', 'fa-list-ul', 'accent')}
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 grid lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl shadow-xl p-6 border border-primary-100">
+                            <h3 class="font-extrabold text-xl text-primary-800 mb-4 border-b pb-3"><i class="fa-solid fa-chart-line mr-2"></i> Progreso Acumulado</h3>
+                            <div class="h-64">
+                                <canvas id="tutorProgressChart"></canvas>
+                            </div>
+                            <div class="mt-4 text-center text-sm text-gray-600">
+                                <p>Gráfico de horas aprobadas por todos los pasantes bajo tu tutela.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl shadow-xl p-6 border border-primary-100">
+                            <h3 class="font-extrabold text-xl text-primary-800 mb-4 border-b pb-3"><i class="fa-solid fa-comment-dots mr-2"></i> Notificaciones de Chat</h3>
+                            <div class="space-y-3">
+                                ${pendingChats ? `
+                                    <div class="bg-accent-50 p-4 rounded-xl border-l-4 border-accent-500 flex items-center gap-4">
+                                        <i class="fa-solid fa-triangle-exclamation text-accent-600 text-2xl"></i>
+                                        <div>
+                                            <p class="font-bold text-dark">Tienes mensajes sin leer.</p>
+                                            <p class="text-sm text-gray-700">Revisa la sección de Mensajería para responder a tus pasantes.</p>
+                                        </div>
+                                    </div>
+                                ` : `
+                                    <div class="bg-green-50 p-4 rounded-xl border-l-4 border-green-500 flex items-center gap-4">
+                                        <i class="fa-solid fa-check-circle text-green-600 text-2xl"></i>
+                                        <div>
+                                            <p class="font-bold text-dark">Bandeja de entrada despejada.</p>
+                                            <p class="text-sm text-gray-700">Estás al día con la comunicación de tus pasantes.</p>
+                                        </div>
+                                    </div>
+                                `}
+                            </div>
+                            
+                            <h3 class="font-extrabold text-xl text-primary-800 mt-8 mb-4 border-b pb-3"><i class="fa-solid fa-tasks mr-2"></i> Gestión Rápida</h3>
+                            <div class="space-y-3">
+                                ${assignedPasantes.length > 0 ? assignedPasantes.slice(0, 3).map(p => `
+                                    <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg border border-gray-200">
+                                        <p class="font-medium text-dark text-sm">${p.name}</p>
+                                        <button onclick="App.viewMessages(${p.id})" class="text-blue-600 hover:text-blue-800 transition text-sm">Chatear <i class="fa-solid fa-comment ml-1"></i></button>
+                                    </div>
+                                `).join('') : '<p class="text-center text-gray-500 text-sm">Aún no tienes pasantes asignados.</p>'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            viewTutorPasantes(user) {
+                const assignedPasantes = DataLayer.query('users', u => u.tutor_id === this.currentUser.id);
+                return `
+                    ${this.renderSearchFilters('tutor')}
+                    <div class="flex flex-wrap gap-2 justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-dark">Lista de Pasantes Asignados (<span id="count-tutor">${assignedPasantes.length}</span>)</h3>
+                        <div class="flex gap-2">
+                            <button onclick="App.handleDownloadList('tutor', 'csv')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition shadow-md text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-file-csv"></i> CSV
+                            </button>
+                            <button onclick="App.handleDownloadList('tutor', 'pdf')" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition shadow-md text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-file-pdf"></i> PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div id="table-container-tutor" class="overflow-x-auto bg-white rounded-xl border border-primary-100 shadow-lg">
+                        ${this.renderPasanteTable(assignedPasantes)}
+                    </div>
+                    <button onclick="App.renderDashboard()" class="mt-6 bg-gray-200 hover:bg-gray-300 text-dark font-bold py-2 px-6 rounded-lg transition">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Volver al Dashboard
+                    </button>
+                `;
+            },
+            
+            // --- VISTA ADMINISTRADOR ---
+            viewAdminPanel(user) {
+                let content;
+                if (this.adminSection === 'overview') {
+                    content = this.viewAdminOverview(user);
+                } else if (this.adminSection === 'users') {
+                    content = this.viewAdminUsers(user);
+                } else if (this.adminSection === 'companies') {
+                    content = this.viewAdminCompanies(user);
+                } else if (this.adminSection === 'menciones') {
+                    content = this.viewAdminMenciones(user);
+                } else if (this.adminSection === 'tutor-assignment') {
+                    content = this.viewAdminTutorAssignment(user);
+                }
+                
+                return `
+                    <div class="grid lg:grid-cols-4 gap-6">
+                            <div class="lg:col-span-1 sidebar bg-white rounded-2xl shadow-xl p-6 border border-primary-100 h-fit relative lg:sticky lg:top-24 lg:block" id="admin-sidebar">
+                                <button id="admin-sidebar-toggle" onclick="App.toggleAdminSidebar()" class="lg:hidden mb-4 bg-primary-50 text-primary-700 px-3 py-2 rounded-md">Menu</button>
+                            <h3 class="text-2xl font-extrabold text-primary-800 mb-6"><i class="fa-solid fa-tools mr-2"></i> Panel de Control</h3>
+                            <nav class="space-y-2">
+                                ${this.renderAdminNavItem('overview', 'fa-tachometer-alt', 'Dashboard General')}
+                                ${this.renderAdminNavItem('users', 'fa-users-cog', 'Gestión de Usuarios')}
+                                ${this.renderAdminNavItem('companies', 'fa-building', 'Gestión de Empresas')}
+                                ${this.renderAdminNavItem('menciones', 'fa-graduation-cap', 'Menciones')}
+                                ${this.renderAdminNavItem('tutor-assignment', 'fa-shuffle', 'Asignación Automática')}
+                            </nav>
+                        </div>
+                        
+                        <div class="lg:col-span-3">
+                            ${content}
+                        </div>
+                    </div>
+                `;
+            },
+            viewAdminOverview(user) {
+                const allUsers = DataLayer.query('users');
+                const pasantes = allUsers.filter(u => u.role === 'pasante');
+                const supervisors = allUsers.filter(u => u.role === 'supervisor' && !u.is_tutor);
+                const tutors = allUsers.filter(u => u.role === 'supervisor' && u.is_tutor);
+                const companies = DataLayer.query('companies');
+                
+                const totalHours = pasantes.reduce((sum, p) => sum + (parseFloat(p.approved_hours) || 0), 0);
+                const pasantesAsignados = pasantes.filter(p => p.company).length;
+                
+                return `
+                    <h2 class="text-3xl font-extrabold text-primary-800 mb-6">DASHBOARD GENERAL</h2>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                        ${this.renderAdminMetric('Total Usuarios', allUsers.length, 'fa-users-gear', 'primary')}
+                        ${this.renderAdminMetric('Pasantes', pasantes.length, 'fa-user-graduate', 'blue')}
+                        ${this.renderAdminMetric('Tutores', tutors.length, 'fa-chalkboard-user', 'accent')}
+                        ${this.renderAdminMetric('Empresas', companies.length, 'fa-building', 'green')}
+                        ${this.renderAdminMetric('Pasantes Asignados', pasantesAsignados, 'fa-check-double', 'green')}
+                        ${this.renderAdminMetric('Horas Certificadas', `${totalHours.toFixed(0)}h`, 'fa-clock', 'primary')}
+                        ${this.renderAdminMetric('Cupos Disponibles', companies.reduce((sum, c) => sum + c.cupo_disponible, 0), 'fa-chair', 'accent')}
+                        ${this.renderAdminMetric('Pasantes Pendientes', pasantes.length - pasantesAsignados, 'fa-exclamation-triangle', 'red')}
+                    </div>
+                    
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl shadow-xl p-6 border border-primary-100">
+                            <h3 class="font-extrabold text-xl text-primary-800 mb-4 border-b pb-3"><i class="fa-solid fa-chart-area mr-2"></i> Distribución de Roles</h3>
+                            <div class="h-64">
+                                <canvas id="roleDistributionChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-xl p-6 border border-primary-100">
+                            <h3 class="font-extrabold text-xl text-primary-800 mb-4 border-b pb-3"><i class="fa-solid fa-chart-bar mr-2"></i> Horas Aprobadas (Mensual)</h3>
+                            <div class="h-64">
+                                <canvas id="monthlyHoursChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            viewAdminUsers(user) {
+                const allUsers = DataLayer.query('users');
+                const pasantes = allUsers.filter(u => u.role === 'pasante');
+                const tutors = allUsers.filter(u => u.role === 'supervisor' && u.is_tutor);
+
+                return `
+                    <h2 class="text-3xl font-extrabold text-primary-800 mb-6">GESTIÓN DE USUARIOS</h2>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                        <button onclick="App.modalRegisterUser()" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-lg shadow-green-500/30 flex items-center justify-center gap-2 transform hover:scale-[1.01]">
+                            <i class="fa-solid fa-plus-circle"></i> Registrar Nuevo Usuario
+                        </button>
+                        <button onclick="App.handleDownloadList('admin', 'csv')" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2 transform hover:scale-[1.01]">
+                            <i class="fa-solid fa-file-csv"></i> CSV
+                        </button>
+                        <button onclick="App.handleDownloadList('admin', 'pdf')" class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-lg shadow-red-500/30 flex items-center justify-center gap-2 transform hover:scale-[1.01]">
+                            <i class="fa-solid fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        ${this.renderAdminMetric('Total Usuarios', allUsers.length, 'fa-users-gear', 'primary')}
+                        ${this.renderAdminMetric('Pasantes Activos', pasantes.length, 'fa-user-graduate', 'blue')}
+                        ${this.renderAdminMetric('Tutores ITAT', tutors.length, 'fa-chalkboard-user', 'accent')}
+                        ${this.renderAdminMetric('Pasantes Asignados', pasantes.filter(p => p.tutor_id).length, 'fa-check-double', 'green')}
+                    </div>
+                    
+                    ${this.renderSearchFilters('admin')}
+                    
+                    <h3 class="text-lg font-bold text-dark mb-4">Lista de Usuarios del Sistema (<span id="count-admin">${allUsers.length}</span>)</h3>
+                    <div id="table-container-admin" class="overflow-x-auto bg-white rounded-2xl shadow-lg border border-primary-100">
+                        ${this.renderUserTable(allUsers)}
+                    </div>
+                    
+                `;
+            },
+            viewAdminCompanies(user) {
+                const companies = DataLayer.query('companies');
+                
+                return `
+                    <h2 class="text-3xl font-extrabold text-primary-800 mb-6">GESTIÓN DE EMPRESAS</h2>
+                    
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        ${this.renderAdminMetric('Total Empresas', companies.length, 'fa-building', 'primary')}
+                        ${this.renderAdminMetric('Cupos Disponibles', companies.reduce((sum, c) => sum + c.cupo_disponible, 0), 'fa-chair', 'blue')}
+                        ${this.renderAdminMetric('Empresas Alta Importancia', companies.filter(c => c.importance === 'alta').length, 'fa-star', 'accent')}
+                    </div>
+
+                    <button onclick="App.modalManageCompany()" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-lg shadow-green-500/30 flex items-center justify-center gap-2 mb-6 transform hover:scale-[1.01]">
+                        <i class="fa-solid fa-plus-circle"></i> Registrar Nueva Empresa
+                    </button>
+                    
+                    <div class="overflow-x-auto bg-white rounded-2xl shadow-lg border border-primary-100">
+                        <table class="w-full text-sm text-left">
+                            <thead class="text-xs text-gray-700 uppercase bg-primary-50/50">
+                                <tr>
+                                    <th class="px-6 py-4">Empresa</th>
+                                    <th class="px-6 py-4">Prestigio</th>
+                                    <th class="px-6 py-4">Cupos</th>
+                                    <th class="px-6 py-4">Menciones</th>
+                                    <th class="px-6 py-4">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                ${companies.map(c => `
+                                    <tr class="hover:bg-primary-50 transition duration-150">
+                                        <td class="px-6 py-4 font-semibold text-dark">${c.name}</td>
+                                        <td class="px-6 py-4 text-gray-600 font-medium capitalize">${c.importance}</td>
+                                        <td class="px-6 py-4 text-gray-600 font-bold text-center">
+                                            <div class="cupo-controls">
+                                                <button title="Reducir cupo" onclick="App.changeCompanyCupo(${c.id}, -1)" class="icon-btn text-red-600"><i class="fa-solid fa-minus"></i></button>
+                                                <div class="px-3 py-1 rounded-md bg-gray-50 font-semibold">${c.cupo_disponible}</div>
+                                                <button title="Aumentar cupo" onclick="App.changeCompanyCupo(${c.id}, 1)" class="icon-btn text-green-600"><i class="fa-solid fa-plus"></i></button>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-gray-600 text-xs">${c.menciones_requeridas.join(', ')}</td>
+                                        <td class="px-6 py-4 space-x-3 whitespace-nowrap">
+                                            <button onclick="App.modalManageCompany(${c.id})" class="icon-btn text-blue-600" title="Editar"><i class="fa-solid fa-edit"></i></button>
+                                            <button onclick="App.handleDeleteCompany(${c.id})" class="icon-btn text-red-600" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            },
+            // --- VISTA ADMIN: MENCIONES ---
+            viewAdminMenciones(user) {
+                const menciones = DataLayer.query('menciones');
+                if (!menciones || menciones.length === 0) {
+                    return `
+                        <div class="main-content">
+                            <h2 class="text-3xl font-extrabold text-primary-800 mb-6">GESTIÓN DE MENCIONES</h2>
+                            <div class="bg-white rounded-2xl shadow-lg p-6 border border-primary-100 text-center">
+                                <p class="mb-4 text-gray-600">No hay menciones registradas aún.</p>
+                                <button onclick="App.modalManageMencion()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg">Agregar Primera Mención</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="main-content">
+                        <h2 class="text-3xl font-extrabold text-primary-800 mb-6">GESTIÓN DE MENCIONES</h2>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                            <p class="text-sm text-gray-600">Administra las menciones y las horas requeridas para cada una.</p>
+                            <div class="flex gap-2">
+                                <button onclick="App.modalManageMencion()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg">Agregar Mención</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-4 border border-primary-100 overflow-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-700 uppercase bg-primary-50/50">
+                                    <tr>
+                                        <th class="px-4 py-3">ID</th>
+                                        <th class="px-4 py-3">Mención</th>
+                                        <th class="px-4 py-3">Horas Requeridas</th>
+                                        <th class="px-4 py-3">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    ${menciones.map(m => `
+                                        <tr>
+                                            <td class="px-4 py-3">${m.id || '—'}</td>
+                                            <td class="px-4 py-3 font-semibold">${m.name || '—'}</td>
+                                            <td class="px-4 py-3">${m.required_hours || '—'}</td>
+                                            <td class="px-4 py-3">
+                                                <button onclick="App.modalManageMencion(${m.id})" class="icon-btn text-blue-600 mr-3" title="Editar"><i class="fa-solid fa-edit"></i></button>
+                                                <button onclick="App.handleDeleteMencion(${m.id})" class="icon-btn text-red-600" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            },
+            viewAdminTutorAssignment(user) {
+                const unassignedStudents = DataLayer.query('users', u => u.role === 'pasante' && !u.company);
+                const companies = DataLayer.query('companies');
+                const availableCupos = companies.reduce((sum, c) => sum + c.cupo_disponible, 0);
+
+                return `
+                    <h2 class="text-3xl font-extrabold text-primary-800 mb-6">ASIGNACIÓN AUTOMÁTICA</h2>
+                    
+                    <div class="bg-primary-50 p-6 rounded-2xl border-l-4 border-primary-500 shadow-lg mb-8">
+                        <h3 class="text-xl font-bold text-primary-800 mb-3"><i class="fa-solid fa-robot mr-2"></i> Algoritmo de Asignación Inteligente</h3>
+                        <p class="text-gray-700 mb-4">El sistema asignará pasantes a las empresas disponibles basándose en el promedio académico del pasante, el prestigio de la empresa y la mención requerida.</p>
+                        <div class="grid grid-cols-3 gap-4 font-bold text-lg">
+                            <p class="text-red-600"><i class="fa-solid fa-exclamation-triangle mr-1"></i> ${unassignedStudents.length} Pasantes Sin Asignar</p>
+                            <p class="text-blue-600"><i class="fa-solid fa-chair mr-1"></i> ${availableCupos} Cupos Disponibles</p>
+                            <p class="text-green-600"><i class="fa-solid fa-check-double mr-1"></i> ${companies.filter(c => c.cupo_disponible > 0).length} Empresas con Cupo</p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="App.handleRunAssignment()" class="w-full bg-accent-500 hover:bg-accent-600 text-white font-bold py-4 rounded-xl transition shadow-lg shadow-accent-500/30 flex items-center justify-center gap-2 text-lg transform hover:scale-[1.01]">
+                        <i class="fa-solid fa-play-circle"></i> Ejecutar Algoritmo de Asignación
+                    </button>
+
+                    <h3 class="font-extrabold text-2xl text-dark mt-10 mb-6">Pasantes Pendientes de Asignación (${unassignedStudents.length})</h3>
+                    <div class="overflow-x-auto bg-white rounded-2xl shadow-lg border border-primary-100">
+                        ${unassignedStudents.length ? this.renderPasanteTable(unassignedStudents) : '<div class="p-6 text-center text-gray-500"><i class="fa-solid fa-check-circle mr-2"></i> No hay pasantes pendientes de asignación.</div>'}
+                    </div>
+                `;
+            },
+            renderAdminNavItem(section, icon, label) {
+                const isActive = this.adminSection === section;
+                return `
+                    <a href="#" onclick="App.setAdminSection('${section}')" class="menu-item flex items-center gap-3 p-3 rounded-xl transition ${isActive ? 'menu-active bg-primary-600 text-white shadow-lg shadow-primary-500/30' : 'text-gray-700 hover:bg-primary-50 hover:text-primary-800'}">
+                        <i class="fa-solid ${icon} text-lg w-5"></i>
+                        <span class="font-semibold">${label}</span>
+                    </a>
+                `;
+            },
+            
+            // --- UI Comunes ---
+            renderAdminMetric(title, value, icon, color, isUrgent = false) {
+                const colors = {
+                    primary: { bg: 'bg-primary-50', text: 'text-primary-600', shadow: 'shadow-primary-200' },
+                    blue: { bg: 'bg-blue-50', text: 'text-blue-600', shadow: 'shadow-blue-200' },
+                    accent: { bg: 'bg-accent-50', text: 'text-accent-600', shadow: 'shadow-accent-200' },
+                    green: { bg: 'bg-green-50', text: 'text-green-600', shadow: 'shadow-green-200' },
+                    red: { bg: 'bg-red-50', text: 'text-red-600', shadow: 'shadow-red-200' }
+                };
+                const c = colors[color] || colors.primary;
+                
+                return `
+                    <div class="bg-white rounded-xl p-5 border border-primary-100 shadow-md ${isUrgent ? 'ring-2 ring-accent-500' : ''} card-3d">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 ${c.bg} ${c.text} rounded-lg flex items-center justify-center text-xl shadow-lg ${c.shadow}">
+                                <i class="fa-solid ${icon}"></i>
+                            </div>
+                            <p class="text-xs font-semibold uppercase text-gray-500">${title}</p>
+                        </div>
+                        <p class="text-3xl font-extrabold text-dark mt-3">${value}</p>
+                    </div>
+                `;
+            },
+            renderUserTable(users) {
+                return `
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-gray-700 uppercase bg-primary-50/50">
+                            <tr>
+                                <th class="px-6 py-4">ID</th>
+                                <th class="px-6 py-4">Nombre</th>
+                                <th class="px-6 py-4">Rol</th>
+                                <th class="px-6 py-4">Mención</th>
+                                <th class="px-6 py-4">Promedio</th>
+                                <th class="px-6 py-4">Empresa</th>
+                                <th class="px-6 py-4">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            ${users.map(u => `
+                                <tr class="hover:bg-primary-50 transition duration-150">
+                                    <td class="px-6 py-4 font-medium text-gray-700">${u.id}</td>
+                                    <td class="px-6 py-4 font-semibold text-dark">${u.name}</td>
+                                    <td class="px-6 py-4 text-gray-600 capitalize">${u.role}</td>
+                                    <td class="px-6 py-4 text-gray-600">${u.mencion || 'N/A'}</td>
+                                    <td class="px-6 py-4 text-gray-600 font-bold">${parseFloat(u.average).toFixed(2)}</td>
+                                    <td class="px-6 py-4 text-gray-600">${u.company || 'Sin Asignar'}</td>
+                                    <td class="px-6 py-4 space-x-3 whitespace-nowrap">
+                                        <button onclick="App.modalEditUser(${u.id})" class="text-blue-600 hover:text-blue-800 transition" title="Editar"><i class="fa-solid fa-edit"></i></button>
+                                        <button onclick="App.handleDeleteUser(${u.id})" class="text-red-600 hover:text-red-800 transition" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            },
+            renderPasanteTable(pasantes) {
+                return `
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-gray-700 uppercase bg-primary-50/50">
+                            <tr>
+                                <th class="px-6 py-4">ID</th>
+                                <th class="px-6 py-4">Nombre</th>
+                                <th class="px-6 py-4">Mención</th>
+                                <th class="px-6 py-4">Promedio</th>
+                                <th class="px-6 py-4">Empresa</th>
+                                <th class="px-6 py-4">Tutor</th>
+                                <th class="px-6 py-4">Progreso</th>
+                                <th class="px-6 py-4">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            ${pasantes.map(u => {
+                                const percentage = ((parseFloat(u.approved_hours) || 0) / (u.target_hours || 420)) * 100;
+                                const tutor = u.tutor_id ? DataLayer.find('users', u.tutor_id) : { name: 'N/A' };
+                                return `
+                                    <tr class="hover:bg-primary-50 transition duration-150">
+                                        <td class="px-6 py-4 font-medium text-gray-700">${u.id}</td>
+                                        <td class="px-6 py-4 font-semibold text-dark">${u.name}</td>
+                                        <td class="px-6 py-4 text-gray-600">${u.mencion || 'N/A'}</td>
+                                        <td class="px-6 py-4 text-gray-600 font-bold">${parseFloat(u.average).toFixed(2)}</td>
+                                        <td class="px-6 py-4 text-gray-600">${u.company || 'Sin Asignar'}</td>
+                                        <td class="px-6 py-4 text-gray-600">${tutor.name}</td>
+                                        <td class="px-6 py-4">
+                                            <div class="w-20 bg-gray-200 rounded-full h-2.5">
+                                                <div class="h-2.5 rounded-full ${percentage >= 100 ? 'bg-green-600' : percentage > 50 ? 'bg-blue-600' : 'bg-red-600'}" style="width: ${Math.min(100, percentage).toFixed(0)}%"></div>
+                                            </div>
+                                            <span class="text-xs text-gray-500">${percentage.toFixed(1)}%</span>
+                                        </td>
+                                        <td class="px-6 py-4 space-x-3 whitespace-nowrap">
+                                            <button onclick="App.viewMessages(${u.id})" class="text-blue-600 hover:text-blue-800 transition" title="Chatear"><i class="fa-solid fa-comment"></i></button>
+                                            <button onclick="App.modalEditUser(${u.id})" class="text-green-600 hover:text-green-800 transition" title="Ver/Editar"><i class="fa-solid fa-eye"></i></button>
+                                        </td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                `;
+            },
+            renderContactCard(user) {
+                return `
+                    <div class="flex items-center gap-4">
+                        ${this.renderAvatar(user, 'w-16 h-16 text-xl')}
+                        <div class="flex-1">
+                            <p class="font-bold text-dark text-lg">${user.name}</p>
+                            <p class="text-sm text-gray-600">${user.email}</p>
+                            <button onclick="App.viewMessages(${user.id})" class="mt-2 text-primary-600 hover:text-primary-800 transition text-sm font-semibold">
+                                <i class="fa-solid fa-comment-dots mr-1"></i> Chatear Ahora
+                            </button>
+                        </div>
+                    </div>
+                    <div class="border-t border-primary-100 pt-3 mt-3 space-y-2">
+                        <p class="text-sm text-gray-700 flex items-center gap-2"><i class="fa-solid fa-briefcase text-primary-500 w-4"></i> ${user.company || 'ITAT'}</p>
+                        ${user.phone ? `<p class="text-sm text-gray-700 flex items-center gap-2"><i class="fa-solid fa-phone text-primary-500 w-4"></i> ${user.phone}</p>` : ''}
+                    </div>
+                `;
+            },
+            renderAvatar(user, classes) {
+                if (user.avatar_url) {
+                    return `<img src="${user.avatar_url}" alt="${user.name}" class="${classes} rounded-full object-cover">`;
+                }
+                const initials = (user.name || 'NN').split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                return `
+                    <div class="${classes} rounded-full flex items-center justify-center bg-primary-600 text-white font-extrabold shadow-md shadow-primary-500/30">
+                        ${initials}
+                    </div>
+                `;
+            },
+            renderSearchFilters(contextId) {
+                const mentions = DataLayer.query('menciones').map(m => m.name);
+                return `
+                    <div class="bg-gray-100 p-6 rounded-xl shadow-inner mb-6">
+                        <h4 class="font-bold text-dark mb-4"><i class="fa-solid fa-filter mr-2"></i> Filtros de Búsqueda</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <input type="text" id="search-term-${contextId}" onkeyup="App.handleFilterUsers('${contextId}')" placeholder="Buscar por Nombre o Email" class="px-4 py-2 border rounded-lg focus:ring-primary-500 focus:border-primary-500 text-sm md:col-span-2">
+                            
+                            <select id="filter-role-${contextId}" onchange="App.handleFilterUsers('${contextId}')" class="px-4 py-2 border rounded-lg focus:ring-primary-500 focus:border-primary-500 text-sm">
+                                <option value="all">Todos los Roles</option>
+                                <option value="pasante">Pasante</option>
+                                <option value="supervisor">Supervisor</option>
+                                ${contextId === 'admin' ? '<option value="admin">Administrador</option>' : ''}
+                            </select>
+                            
+                            <select id="filter-mencion-${contextId}" onchange="App.handleFilterUsers('${contextId}')" class="px-4 py-2 border rounded-lg focus:ring-primary-500 focus:border-primary-500 text-sm">
+                                <option value="all">Todas las Menciones</option>
+                                ${mentions.map(m => `<option value="${m}">${m}</option>`).join('')}
+                            </select>
+                            
+                            <input type="number" step="0.01" min="0" max="20" id="filter-nota-min-${contextId}" onchange="App.handleFilterUsers('${contextId}')" placeholder="Nota Min." class="px-4 py-2 border rounded-lg focus:ring-primary-500 focus:border-primary-500 text-sm">
+                            <input type="number" step="0.01" min="0" max="20" id="filter-nota-max-${contextId}" onchange="App.handleFilterUsers('${contextId}')" placeholder="Nota Max." class="px-4 py-2 border rounded-lg focus:ring-primary-500 focus:border-primary-500 text-sm">
+                            
+                            <button onclick="App.handleClearFilters('${contextId}')" class="bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 rounded-lg transition text-sm">
+                                Limpiar Filtros
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // --- Handlers de Lógica de la APP ---
+            handleLogin() {
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                const user = LogicLayer.login(email, password);
+                
+                if (user) {
+                    this.currentUser = user;
+                    sessionStorage.setItem('itat_session_prod', JSON.stringify(user));
+                    this.showNotification(`¡Bienvenido, ${user.name}!`, 'success');
+                    this.renderDashboard();
+                } else {
+                    this.showNotification('Credenciales incorrectas.', 'error');
+                }
+            },
+            handleLogout() {
+                Swal.fire({
+                    title: '¿Cerrar Sesión?',
+                    text: "¿Estás seguro de que quieres salir del sistema?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#4f46e5',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Sí, Cerrar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        sessionStorage.removeItem('itat_session_prod');
+                        this.currentUser = null;
+                        this.showNotification('Sesión finalizada. ¡Vuelve pronto!', 'info');
+                        this.renderHomePage();
+                    }
+                });
+            },
+            viewProfile() {
+                if (!this.currentUser) return this.renderLogin();
+                // Abrir modal de edición con los datos del usuario actual
+                this.modalEditUser(this.currentUser.id);
+            },
+            handlePasswordReset() {
+                const email = document.getElementById('reset-email').value;
+                const result = LogicLayer.requestPasswordReset(email);
+                
+                if (result.success) {
+                    Swal.fire('Instrucciones Enviadas', `Se han enviado instrucciones para restablecer tu contraseña a <strong>${email}</strong>.`, 'success');
+                } else {
+                    Swal.fire('Error', 'El correo no se encuentra registrado en el sistema.', 'error');
+                }
+            },
+            
+            // --- Handlers de Admin ---
+            setAdminSection(section) {
+                this.adminSection = section;
+                this.renderDashboard();
+            },
+            toggleAdminSidebar() {
+                const sidebar = document.getElementById('admin-sidebar');
+                if (!sidebar) return;
+                sidebar.classList.toggle('hidden');
+            },
+            loadAdminTutorSection(force = false) {
+                // Método utilitario para recargar la vista de administración/tutor después de cambios en datos.
+                // Si se pasa `force`, forzamos una recarga completa.
+                try {
+                    this.renderDashboard();
+                } catch (err) {
+                    console.error('Error recargando la sección admin/tutor:', err);
+                }
+            },
+            
+            // Lógica para registrar/editar usuario (Modal)
+            modalRegisterUser() {
+                const htmlContent = `
+                    <input id="swal-name" type="text" class="swal2-input" placeholder="Nombre Completo" required>
+                    <input id="swal-email" type="email" class="swal2-input" placeholder="Correo Electrónico" required>
+                    <input id="swal-pass" type="password" class="swal2-input" placeholder="Contraseña (Mín. 6 caracteres)" required>
+                    <label class="block text-sm font-semibold text-dark mb-2 mt-4 text-left">Fecha de Nacimiento</label>
+                    <input id="swal-birthdate" type="date" class="swal2-input" required>
+                    <select id="swal-role" class="swal2-select" onchange="App.togglePasanteFields(this.value)" required>
+                        <option value="">Seleccionar Rol...</option>
+                        <option value="pasante">Pasante</option>
+                        <option value="supervisor">Supervisor</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+
+                    <div id="pasante-fields" style="display: none; padding-top: 10px; border-top: 1px solid #e0e7ff; margin-top: 10px; text-align: left;">
+                        <label class="block text-sm font-semibold text-dark mb-2 mt-2">Cédula</label>
+                        <input id="swal-cedula" type="text" class="swal2-input" placeholder="V-00000000">
+                        <label class="block text-sm font-semibold text-dark mb-2 mt-2">Mención</label>
+                        <select id="swal-mencion" class="swal2-select"></select>
+                        <label class="block text-sm font-semibold text-dark mb-2 mt-2">Horas Requeridas</label>
+                        <input id="swal-targetHours" type="number" min="1" class="swal2-input" placeholder="420" value="420">
+                        <label class="block text-sm font-semibold text-dark mb-2 mt-2">Promedio (Nota)</label>
+                        <input id="swal-average" type="number" step="0.01" min="0" max="20" class="swal2-input" placeholder="18.50">
+                    </div>
+
+                    <div id="supervisor-fields" style="display: none; padding-top: 10px; border-top: 1px solid #e0e7ff; margin-top: 10px; text-align: left;">
+                        <label class="block text-sm font-semibold text-dark mb-2 mt-2">Es Tutor Académico ITAT?</label>
+                        <select id="swal-isTutor" class="swal2-select">
+                            <option value="false">No (Supervisor Empresarial)</option>
+                            <option value="true">Sí (Tutor Académico)</option>
+                        </select>
+                        <label class="block text-sm font-semibold text-dark mb-2 mt-2">Empresa/Departamento</label>
+                        <input id="swal-company" type="text" class="swal2-input" placeholder="Tech Solutions C.A. o ITAT (Tutoría)">
+                        <label class="block text-sm font-semibold text-dark mb-2 mt-2">Teléfono</label>
+                        <input id="swal-phone" type="tel" class="swal2-input" placeholder="0414-0000000">
+                    </div>
+                `;
+                
+                Swal.fire({
+                    title: 'Registrar Nuevo Usuario',
+                    html: htmlContent,
+                    focusConfirm: false,
+                    showCancelButton: true,
+                    confirmButtonText: 'Registrar',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonColor: '#4f46e5',
+                    preConfirm: () => {
+                        return App.handleRegisterUser();
+                    }
+                });
+                
+                // Exponer la función para que el onchange en el select funcione dentro del modal
+                window.App.togglePasanteFields = (role) => {
+                    document.getElementById('pasante-fields').style.display = role === 'pasante' ? 'block' : 'none';
+                    document.getElementById('supervisor-fields').style.display = role === 'supervisor' ? 'block' : 'none';
+                };
+                
+                // Pre-rellenar campos del admin
+                document.getElementById('swal-email').value = ''; 
+                document.getElementById('swal-pass').value = ''; 
+                // Poblar lista de menciones dinámica
+                try {
+                    const swalMencion = document.getElementById('swal-mencion');
+                    if (swalMencion) {
+                        const menciones = DataLayer.query('menciones');
+                        swalMencion.innerHTML = '<option value="">Seleccionar Mención...</option>' + menciones.map(m => `<option value="${m.name}">${m.name} (${m.required_hours}h)</option>`).join('');
+                    }
+                } catch (e) { console.warn('No se pudo poblar menciones en modal registro', e); }
+            },
+            handleRegisterUser() {
+                const [name, email, pass, role] = ['swal-name', 'swal-email', 'swal-pass', 'swal-role'].map(id => document.getElementById(id).value.trim());
+
+                if (!name || !email || !pass || !role) return Swal.showValidationMessage('Todos los campos principales son obligatorios.');
+                if (pass.length < 6) return Swal.showValidationMessage('La contraseña debe tener al menos 6 caracteres.');
+                if (DataLayer.query('users', u => u.email === email).length > 0) return Swal.showValidationMessage('Ya existe un usuario con este correo.');
+                
+                let user_data = { name, email, pass, role, avatar: name[0].toUpperCase(), avatar_url: null };
+                
+                const birthdate = document.getElementById('swal-birthdate')?.value;
+                if (!birthdate) return Swal.showValidationMessage('La fecha de nacimiento es obligatoria.');
+                user_data.birthdate = birthdate;
+
+                if (role === 'pasante') {
+                    const [cedula, mencion, target_hours_input, average_input] = ['swal-cedula', 'swal-mencion', 'swal-targetHours', 'swal-average'].map(id => document.getElementById(id).value.trim());
+                    const target_hours = parseInt(target_hours_input);
+                    const average = parseFloat(average_input);
+
+                    if (!mencion) return Swal.showValidationMessage('Debe seleccionar una mención.');
+                    if (!cedula || isNaN(target_hours) || isNaN(average)) return Swal.showValidationMessage('Faltan datos obligatorios del Pasante.');
+                    
+                    user_data = { ...user_data, cedula, mencion, target_hours, average: average.toFixed(2), approved_hours: 0, supervisor_id: null, tutor_id: null, company: null };
+                } else if (role === 'supervisor') {
+                    const is_tutor = document.getElementById('swal-isTutor').value === 'true';
+                    const company = document.getElementById('swal-company').value.trim();
+                    const phone = document.getElementById('swal-phone').value.trim();
+                    
+                    if (!company) return Swal.showValidationMessage('Debe seleccionar la empresa o indicar "ITAT".');
+
+                    user_data = { ...user_data, company, phone, is_tutor: is_tutor, assigned_count: 0 };
+                }
+                
+                DataLayer.insert('users', user_data);
+                this.showNotification('¡Usuario Registrado!', 'success');
+                this.loadAdminTutorSection(); 
+                return true; 
+            },
+            
+            modalEditUser(userId) {
+                const user = DataLayer.find('users', userId);
+                if (!user) return this.showNotification('Usuario no encontrado.', 'error');
+
+                const modal = document.getElementById('edit-user-modal');
+                document.getElementById('edit-user-id').value = user.id;
+                document.getElementById('edit-user-name').value = user.name;
+                document.getElementById('edit-user-email').value = user.email;
+                document.getElementById('edit-user-role').value = user.role;
+                
+                // Campos de Pasante
+                const pasanteFields = document.getElementById('edit-pasante-fields');
+                pasanteFields.style.display = user.role === 'pasante' ? 'block' : 'none';
+
+                if (user.role === 'pasante') {
+                    document.getElementById('edit-user-mencion').value = user.mencion || 'N/A';
+                    document.getElementById('edit-user-average').value = parseFloat(user.average).toFixed(2);
+                    
+                    // Llenar el select de empresas (asumiendo que las empresas existen)
+                    const companySelect = document.getElementById('edit-user-company');
+                    const companies = DataLayer.query('companies');
+                    companySelect.innerHTML = `<option value="">Sin Asignar</option>`;
+                    companySelect.innerHTML += companies.map(c => 
+                        `<option value="${c.name}">${c.name}</option>`
+                    ).join('');
+                    companySelect.value = user.company || ''; 
+                }
+
+                modal.style.display = 'flex';
+                window.App.toggleEditPasanteFields = () => { // Expuesto para el onchange
+                    const role = document.getElementById('edit-user-role').value;
+                    document.getElementById('edit-pasante-fields').style.display = role === 'pasante' ? 'block' : 'none';
+                };
+            },
+            closeEditModal() {
+                document.getElementById('edit-user-modal').style.display = 'none';
+            },
+            handleUpdateUser() {
+                const userId = document.getElementById('edit-user-id').value;
+                const name = document.getElementById('edit-user-name').value;
+                const role = document.getElementById('edit-user-role').value;
+                
+                const updates = { name, role };
+                
+                if (role === 'pasante') {
+                    const mencion = document.getElementById('edit-user-mencion').value;
+                    const company = document.getElementById('edit-user-company').value || null;
+                    const average = parseFloat(document.getElementById('edit-user-average').value);
+                    
+                    if (!mencion || isNaN(average)) {
+                         return Swal.fire('Error de Validación', 'Mención y Promedio son obligatorios para Pasantes.', 'error');
+                    }
+                    
+                    updates.mencion = mencion;
+                    updates.company = company;
+                    updates.average = average.toFixed(2);
+                } else {
+                    updates.mencion = 'N/A';
+                    updates.company = 'ITAT'; // Asume ITAT para admin/supervisor no pasante
+                }
+                
+                const success = DataLayer.update('users', userId, updates);
+                
+                if (success) {
+                    this.showNotification('Usuario Actualizado con éxito.', 'success');
+                    this.closeEditModal();
+                    if (this.currentUser.id == userId) {
+                        this.currentUser = DataLayer.find('users', userId);
+                        sessionStorage.setItem('itat_session_prod', JSON.stringify(this.currentUser));
+                    }
+                    this.loadAdminTutorSection(); 
+                } else {
+                    this.showNotification('No se pudo actualizar el usuario.', 'error');
+                }
+            },
+            
+            // --- Handlers para Subida de Foto ---
+            async handleImageUpload(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                try {
+                    const dataUrl = await LogicLayer.handleImageUpload(file, this.currentUser.id);
+                    // Actualizar UI
+                    this.currentUser.avatar_url = dataUrl;
+                    sessionStorage.setItem('itat_session_prod', JSON.stringify(this.currentUser));
+                    Swal.fire('¡Foto Actualizada!', 'Tu foto de perfil ha sido cambiada.', 'success');
+                    this.renderDashboard(); // Recargar todo el dashboard para mostrar la nueva foto
+                } catch (error) {
+                    Swal.fire('Error al Subir', error, 'error');
+                }
+            },
+
+            // Carga de avatar desde el modal de edición (permite cambiar la foto de cualquier usuario)
+            async handleImageUploadModal(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                const userId = document.getElementById('edit-user-id')?.value;
+                if (!userId) return Swal.fire('Error', 'No se identificó el usuario a editar.', 'error');
+                try {
+                    const dataUrl = await LogicLayer.handleImageUpload(file, userId);
+                    // Actualizar preview en el modal
+                    const preview = document.getElementById('edit-avatar-preview');
+                    if (preview) preview.innerHTML = `<img src="${dataUrl}" alt="avatar" class="w-20 h-20 rounded-full object-cover">`;
+
+                    // Si el usuario editado es el usuario actual, actualizar la sesión
+                    if (this.currentUser && String(this.currentUser.id) === String(userId)) {
+                        this.currentUser.avatar_url = dataUrl;
+                        sessionStorage.setItem('itat_session_prod', JSON.stringify(this.currentUser));
+                    }
+
+                    this.showNotification('Foto de perfil actualizada.', 'success');
+                    // Refrescar las vistas relevantes para que todos vean la nueva foto
+                    this.loadAdminTutorSection(true);
+                    this.renderDashboard();
+                } catch (err) {
+                    Swal.fire('Error al Subir', err, 'error');
+                }
+            },
+            
+            // --- Handlers de Jornadas (Logs) ---
+            modalLogHours() {
+                Swal.fire({
+                    title: '<i class="fa-solid fa-calendar-plus mr-2"></i> Registro de Jornada',
+                    html: `
+                        <input id="swal-date" type="date" class="swal2-input" max="${new Date().toISOString().split('T')[0]}" required>
+                        <div class="flex gap-2">
+                            <input id="swal-start" type="time" class="swal2-input" placeholder="Hora Inicio" required>
+                            <input id="swal-end" type="time" class="swal2-input" placeholder="Hora Fin" required>
+                        </div>
+                        <textarea id="swal-activity" class="swal2-input" placeholder="Actividades realizadas hoy (Máx 250 carac.)" rows="3" maxlength="250" required></textarea>
+                    `,
+                    focusConfirm: false,
+                    showCancelButton: true,
+                    confirmButtonText: 'Guardar Bitácora',
+                    confirmButtonColor: '#f97316',
+                    preConfirm: () => {
+                        const date = document.getElementById('swal-date').value;
+                        const start = document.getElementById('swal-start').value;
+                        const end = document.getElementById('swal-end').value;
+                        const activity = document.getElementById('swal-activity').value;
+
+                        if (!date || !start || !end || !activity) return Swal.showValidationMessage('Todos los campos son obligatorios.');
+
+                        const startMoment = moment(`${date} ${start}`);
+                        const endMoment = moment(`${date} ${end}`);
+                        const duration = moment.duration(endMoment.diff(startMoment));
+                        const hours = duration.asHours();
+
+                        if (hours <= 0 || hours > 10) return Swal.showValidationMessage('El tiempo de la jornada no es válido (máx 10h).');
+                        
+                        return { date, start, end, activity, hours: hours.toFixed(2) };
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        const logData = { 
+                            user_id: this.currentUser.id, 
+                            status: 'pending', 
+                            ...result.value 
+                        };
+                        DataLayer.insert('logs', logData);
+                        this.showNotification('Bitácora enviada a tu supervisor para aprobación.', 'success');
+                        this.renderDashboard();
+                    }
+                });
+            },
+            handleLogValidation(logId, status) {
+                const log = DataLayer.find('logs', logId);
+                if (!log) return this.showNotification('Bitácora no encontrada.', 'error');
+                
+                Swal.fire({
+                    title: `¿${status === 'approved' ? 'Aprobar' : 'Rechazar'} Bitácora?`,
+                    text: `La jornada de ${log.hours}h de ${DataLayer.find('users', log.user_id).name} será marcada como ${status}.`,
+                    icon: status === 'approved' ? 'success' : 'error',
+                    showCancelButton: true,
+                    confirmButtonColor: status === 'approved' ? '#10b981' : '#f87171',
+                    cancelButtonColor: '#6b7280',
+                    confirmButtonText: status === 'approved' ? 'Sí, Aprobar' : 'Sí, Rechazar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        const success = DataLayer.update('logs', logId, { status: status, validation_date: new Date().toISOString() });
+                        
+                        if (success && status === 'approved') {
+                            const pasante = DataLayer.find('users', log.user_id);
+                            const newHours = (parseFloat(pasante.approved_hours) || 0) + parseFloat(log.hours);
+                            DataLayer.update('users', log.user_id, { approved_hours: newHours.toFixed(2) });
+                        }
+                        
+                        this.showNotification(`Bitácora ${status === 'approved' ? 'Aprobada' : 'Rechazada'} con éxito.`, status === 'approved' ? 'success' : 'warning');
+                        this.renderDashboard();
+                    }
+                });
+            },
+
+            // --- Handlers de Empresas ---
+            modalManageCompany(companyId = null) {
+                const isEdit = companyId !== null;
+                const company = isEdit ? DataLayer.find('companies', companyId) : { name: '', rif: '', location: '', contact: '', importance: 'media', menciones_requeridas: [], cupo_disponible: 0 };
+                
+                const menciones = DataLayer.query('menciones').map(m => m.name);
+                
+                const htmlContent = `
+                    <input id="swal-company-name" type="text" class="swal2-input" placeholder="Nombre de la Empresa" value="${company.name}" required>
+                    <input id="swal-company-rif" type="text" class="swal2-input" placeholder="RIF (Ej: J-00000000-0)" value="${company.rif}" required>
+                    <div class="flex gap-2">
+                        <input id="swal-company-location" type="text" class="swal2-input" placeholder="Ubicación" value="${company.location}" required>
+                        <input id="swal-company-contact" type="tel" class="swal2-input" placeholder="Teléfono de Contacto" value="${company.contact}" required>
+                    </div>
+                    <select id="swal-company-importance" class="swal2-select" required>
+                        <option value="alta" ${company.importance === 'alta' ? 'selected' : ''}>Prestigio: Alta</option>
+                        <option value="media" ${company.importance === 'media' ? 'selected' : ''}>Prestigio: Media</option>
+                        <option value="baja" ${company.importance === 'baja' ? 'selected' : ''}>Prestigio: Baja</option>
+                    </select>
+                    <label class="block text-sm font-semibold text-dark mb-2 mt-4 text-left">Menciones Requeridas (Selecciona varias con Ctrl/Cmd)</label>
+                    <select id="swal-company-menciones" class="swal2-select" multiple size="3" required>
+                        ${menciones.map(m => `<option value="${m}" ${company.menciones_requeridas.includes(m) ? 'selected' : ''}>${m}</option>`).join('')}
+                    </select>
+                    <input id="swal-company-cupo" type="number" min="0" class="swal2-input" placeholder="Cupos Disponibles" value="${company.cupo_disponible}" required>
+                `;
+
+                Swal.fire({
+                    title: isEdit ? 'Editar Empresa' : 'Registrar Nueva Empresa',
+                    html: htmlContent,
+                    focusConfirm: false,
+                    showCancelButton: true,
+                    confirmButtonText: isEdit ? 'Guardar Cambios' : 'Registrar Empresa',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonColor: '#4f46e5',
+                    preConfirm: () => {
+                        const name = document.getElementById('swal-company-name').value.trim();
+                        const rif = document.getElementById('swal-company-rif').value.trim();
+                        const cupo_disponible = parseInt(document.getElementById('swal-company-cupo').value);
+                        const importance = document.getElementById('swal-company-importance').value;
+                        const location = document.getElementById('swal-company-location').value.trim();
+                        const contact = document.getElementById('swal-company-contact').value.trim();
+                        
+                        const mentionSelect = document.getElementById('swal-company-menciones');
+                        const menciones_requeridas = Array.from(mentionSelect.selectedOptions).map(option => option.value);
+
+                        if (!name || !rif || isNaN(cupo_disponible) || menciones_requeridas.length === 0) {
+                            return Swal.showValidationMessage('Todos los campos son obligatorios.');
+                        }
+                        
+                        return { id: companyId, name, rif, location, contact, importance, menciones_requeridas, cupo_disponible };
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        const companyData = result.value;
+                        if (isEdit) {
+                            DataLayer.update('companies', companyData.id, companyData);
+                            this.showNotification('Empresa actualizada.', 'success');
+                        } else {
+                            DataLayer.insert('companies', companyData);
+                            this.showNotification('Empresa registrada.', 'success');
+                        }
+                        this.renderDashboard();
+                    }
+                });
+            },
+            changeCompanyCupo(companyId, delta) {
+                const company = DataLayer.find('companies', companyId);
+                if (!company) return this.showNotification('Empresa no encontrada.', 'error');
+                const newCupo = Math.max(0, (company.cupo_disponible || 0) + parseInt(delta));
+                DataLayer.update('companies', companyId, { cupo_disponible: newCupo });
+                this.showNotification(`Cupo actualizado a ${newCupo} para ${company.name}.`, 'success');
+                this.renderDashboard();
+            },
+            // --- Gestión de menciones: modal y delete ---
+            modalManageMencion(mencionId = null) {
+                const isEdit = mencionId !== null && mencionId !== undefined;
+                const mention = isEdit ? DataLayer.find('menciones', mencionId) : { name: '', required_hours: 420 };
+
+                Swal.fire({
+                    title: isEdit ? 'Editar Mención' : 'Agregar Mención',
+                    html: `
+                        <input id="swal-mencion-name" type="text" class="swal2-input" placeholder="Nombre de la Mención" value="${mention.name}">
+                        <input id="swal-mencion-hours" type="number" min="1" class="swal2-input" placeholder="Horas Requeridas" value="${mention.required_hours}">
+                    `,
+                    showCancelButton: true,
+                    confirmButtonText: isEdit ? 'Guardar' : 'Agregar',
+                    preConfirm: () => {
+                        const name = document.getElementById('swal-mencion-name').value.trim();
+                        const hours = parseInt(document.getElementById('swal-mencion-hours').value);
+                        if (!name || isNaN(hours)) return Swal.showValidationMessage('Nombre y horas son obligatorios.');
+                        return { id: mention.id, name, required_hours: hours };
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        const data = result.value;
+                        if (isEdit) {
+                            DataLayer.update('menciones', data.id, data);
+                            this.showNotification('Mención actualizada.', 'success');
+                        } else {
+                            DataLayer.insert('menciones', data);
+                            this.showNotification('Mención agregada.', 'success');
+                        }
+                        this.renderDashboard();
+                    }
+                });
+            },
+            handleDeleteMencion(mencionId) {
+                const mention = DataLayer.find('menciones', mencionId);
+                if (!mention) return this.showNotification('Mención no encontrada.', 'error');
+                Swal.fire({
+                    title: '¿Eliminar Mención?',
+                    text: `Se eliminará la mención ${mention.name}. Esta acción puede afectar empresas y pasantes.`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Sí, eliminar',
+                    cancelButtonText: 'Cancelar',
+                }).then((res) => {
+                    if (res.isConfirmed) {
+                        const db = DataLayer.get();
+                        db.menciones = db.menciones.filter(m => m.id !== mencionId);
+                        // También limpiar menciones en empresas y usuarios que referencien la mencion eliminada
+                        db.companies = db.companies.map(c => ({ ...c, menciones_requeridas: (c.menciones_requeridas || []).filter(x => x !== mention.name) }));
+                        db.users = db.users.map(u => u.mencion === mention.name ? { ...u, mencion: 'N/A' } : u);
+                        DataLayer.save(db);
+                        this.showNotification('Mención eliminada.', 'success');
+                        this.renderDashboard();
+                    }
+                });
+            },
+            handleDeleteCompany(companyId) {
+                const company = DataLayer.find('companies', companyId);
+                Swal.fire({
+                    title: '¿Eliminar Empresa?',
+                    text: `Estás a punto de eliminar a la empresa ${company.name}. Esta acción no se puede deshacer.`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6b7280',
+                    confirmButtonText: 'Sí, Eliminar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        const db = DataLayer.get();
+                        db.companies = db.companies.filter(c => c.id !== companyId);
+                        DataLayer.save(db);
+                        this.showNotification('Empresa eliminada con éxito.', 'success');
+                        this.renderDashboard();
+                    }
+                });
+            },
+            
+            // --- Handlers de Asignación Automática ---
+            handleRunAssignment() {
+                Swal.fire({
+                    title: '¿Ejecutar Asignación?',
+                    text: "Esto ejecutará el algoritmo de asignación automáticamente a todos los pasantes sin empresa. Esta acción no se puede revertir fácilmente.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#4f46e5',
+                    cancelButtonColor: '#6b7280',
+                    confirmButtonText: 'Sí, ejecutar algoritmo',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        const results = LogicLayer.runAutomaticAssignment();
+                        
+                        Swal.fire({
+                            title: 'Proceso Completado',
+                            html: `
+                                <p class="mb-2">Se asignaron exitosamente <strong>${results.assignmentsMade.length} pasantes</strong>.</p>
+                                <p>No se pudieron asignar <strong>${results.unassignedStudents.length} pasantes</strong> (sin cupos o mención compatible).</p>
+                            `,
+                            icon: 'success'
+                        });
+                        
+                        this.loadAdminTutorSection(true); // Recargar la vista de admin
+                    }
+                });
+            },
+
+            // --- Handlers de Filtrado y Descarga (Admin/Tutor) ---
+            handleFilterUsers(contextId) {
+                const filters = {
+                    term: document.getElementById(`search-term-${contextId}`).value,
+                    role: document.getElementById(`filter-role-${contextId}`).value,
+                    mencion: document.getElementById(`filter-mencion-${contextId}`).value,
+                    notaMin: document.getElementById(`filter-nota-min-${contextId}`).value,
+                    notaMax: document.getElementById(`filter-nota-max-${contextId}`).value,
+                };
+                
+                let baseList;
+                let renderFunction;
+                let containerId;
+                let countId;
+
+                if (contextId === 'admin') {
+                    baseList = DataLayer.query('users');
+                    renderFunction = this.renderUserTable;
+                    containerId = 'table-container-admin';
+                    countId = 'count-admin';
+                } else {
+                    baseList = DataLayer.query('users', u => u.tutor_id === this.currentUser.id);
+                    renderFunction = this.renderPasanteTable;
+                    containerId = 'table-container-tutor';
+                    countId = 'count-tutor';
+                }
+                
+                const filteredUsers = LogicLayer.searchUsers(baseList, filters);
+                document.getElementById(containerId).innerHTML = renderFunction.call(this, filteredUsers);
+                document.getElementById(countId).innerText = filteredUsers.length;
+            },
+            handleClearFilters(contextId) {
+                document.getElementById(`search-term-${contextId}`).value = '';
+                document.getElementById(`filter-nota-min-${contextId}`).value = '';
+                document.getElementById(`filter-nota-max-${contextId}`).value = '';
+                document.getElementById(`filter-role-${contextId}`).value = 'all';
+                document.getElementById(`filter-mencion-${contextId}`).value = 'all';
+                this.handleFilterUsers(contextId);
+            },
+            handleDownloadList(contextId, format) {
+                let data = [];
+                let title = '';
+                let allUsers = DataLayer.query('users');
+                
+                if (contextId === 'admin') {
+                    // Usar la lista actualmente filtrada en la tabla
+                    const container = document.getElementById('table-container-admin');
+                    if (!container) return;
+                    const tableRows = container.querySelectorAll('tbody tr');
+                    data = Array.from(tableRows).map(row => {
+                        return Array.from(row.querySelectorAll('td')).slice(0, 6).map(td => td.textContent.trim());
+                    });
+                    data = data.map(row => ({
+                        id: row[0],
+                        name: row[1],
+                        role: row[2],
+                        mencion: row[3],
+                        average: row[4],
+                        company: row[5]
+                    }));
+                    title = 'Lista_Usuarios_PasantConnect';
+                } else if (contextId === 'tutor') {
+                    const assignedPasantes = DataLayer.query('users', u => u.tutor_id === this.currentUser.id);
+                    // Usar la lista actualmente filtrada en la tabla
+                    const container = document.getElementById('table-container-tutor');
+                    if (!container) return;
+                    const tableRows = container.querySelectorAll('tbody tr');
+                    data = Array.from(tableRows).map(row => {
+                        return Array.from(row.querySelectorAll('td')).slice(0, 7).map(td => td.textContent.trim());
+                    });
+                    data = data.map(row => ({
+                        id: row[0],
+                        name: row[1],
+                        mencion: row[2],
+                        average: row[3],
+                        company: row[4],
+                        tutor: row[5],
+                        progress: row[6].split(' ')[0] // Sólo el porcentaje
+                    }));
+                    title = `Pasantes_${this.currentUser.name.replace(' ', '_')}`;
+                }
+                
+                if (data.length === 0) return this.showNotification('No hay datos para descargar.', 'warning');
+
+                if (format === 'csv') {
+                    const csv = LogicLayer.exportToCSV(data);
+                    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                    const link = document.createElement("a");
+                    link.href = URL.createObjectURL(blob);
+                    link.download = `${title}.csv`;
+                    link.click();
+                    this.showNotification('Descarga CSV iniciada.', 'success');
+                } else if (format === 'pdf') {
+                    LogicLayer.exportToPDF(data, title);
+                    this.showNotification('Descarga PDF iniciada.', 'success');
+                }
+            },
+
+            // --- VISTA DE MENSAJERÍA (Chat) ---
+            viewMessages(recipientId = null) {
+                document.getElementById('app').innerHTML = `
+                    <div class="flex-1 flex min-h-[calc(100vh-8rem)] max-w-7xl mx-auto p-4 sm:px-6 lg:px-8 py-0">
+                        <div class="w-full bg-white rounded-2xl shadow-xl overflow-hidden flex">
+                            
+                            <div class="lg:w-1/3 border-r border-primary-100 bg-white">
+                                <div class="p-4 border-b">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h3 class="text-xl font-extrabold text-primary-800">Mensajería</h3>
+                                        <button onclick="App.renderDashboard()" class="text-gray-500 hover:text-primary-600 transition" title="Volver al Dashboard">
+                                            <i class="fa-solid fa-arrow-left text-lg"></i>
+                                        </button>
+                                        </div>
+                                    <input type="text" id="chat-search" onkeyup="App.filterChatRecipients()" placeholder="Buscar contactos..." class="w-full px-4 py-2 border rounded-lg focus:ring-primary-500 focus:border-primary-500 text-sm">
+                                </div>
+                                <div id="recipient-list" class="h-[calc(100vh-17rem)] overflow-y-auto">
+                                    ${this.renderChatRecipientList(this.loadChatRecipientList())}
+                                </div>
+                            </div>
+
+                            <div id="chat-window" class="lg:w-2/3 flex flex-col">
+                                ${this.renderChatWindow(recipientId)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                if (recipientId) {
+                    this.currentChatRecipient = DataLayer.find('users', recipientId);
+                    // Forzar el scroll al final al cargar un chat
+                    setTimeout(() => {
+                        const chatContainer = document.getElementById('chat-container');
+                        if (chatContainer) chatContainer.scrollTop = chatContainer.scrollHeight;
+                    }, 50);
+                }
+            },
+            
+            loadChatRecipientList() {
+                const currentUserId = this.currentUser.id;
+                
+                // CORRECCIÓN: Permitir al administrador chatear con CUALQUIER otro usuario
+                let recipients = DataLayer.query('users', u => 
+                    u.id !== currentUserId && (
+                        (this.currentUser.role === 'pasante' && (u.role === 'supervisor' || u.role === 'admin')) ||
+                        (this.currentUser.role === 'supervisor' && (u.role === 'pasante' || u.role === 'supervisor' || u.role === 'admin')) ||
+                        (this.currentUser.role === 'admin') // Lógica simplificada: Si es admin, puede chatear con cualquiera que no sea él mismo.
+                    )
+                );
+                // FIN DE CORRECCIÓN
+
+                // Prioritize users the current user has chatted with recently
+                const chats = DataLayer.query('chats');
+                const recentChatPartners = chats
+                    .filter(c => c.sender_id === currentUserId || c.receiver_id === currentUserId)
+                    .map(c => c.sender_id === currentUserId ? c.receiver_id : c.sender_id)
+                    .filter((id, index, self) => self.indexOf(id) === index); // Unique IDs
+
+                // Sort recipients: Recent chat partners first, then by role (supervisor, pasante, admin), then alphabetically
+                recipients.sort((a, b) => {
+                    const aRecent = recentChatPartners.includes(a.id);
+                    const bRecent = recentChatPartners.includes(b.id);
+
+                    if (aRecent && !bRecent) return -1;
+                    if (!aRecent && bRecent) return 1;
+
+                    // Secondary sort: Role priority
+                    const roleOrder = { admin: 3, supervisor: 2, pasante: 1 };
+                    if (roleOrder[b.role] !== roleOrder[a.role]) return roleOrder[b.role] - roleOrder[a.role];
+
+                    // Tertiary sort: Alphabetical
+                    return a.name.localeCompare(b.name);
+                });
+
+                return recipients;
+            },
+            
+            renderChatRecipientList(recipients) {
+                const currentRecipientId = this.currentChatRecipient ? this.currentChatRecipient.id : null;
+                return recipients.map(r => {
+                    const isActive = r.id === currentRecipientId;
+                    const unreadCount = 0; // Lógica de no leídos (no implementada)
+                    
+                    return `
+                        <div onclick="App.selectChatRecipient(${r.id})" class="flex items-center p-4 cursor-pointer hover:bg-gray-50 transition border-l-4 ${isActive ? 'border-primary-500 bg-primary-50' : 'border-transparent'}">
+                            ${this.renderAvatar(r, 'w-12 h-12 text-lg mr-3')}
+                            <div class="flex-1">
+                                <p class="font-semibold text-dark leading-none">${r.name}</p>
+                                <p class="text-xs text-gray-500 capitalize">${r.role}</p>
+                            </div>
+                            ${unreadCount > 0 ? `<span class="bg-accent-500 text-white text-xs font-bold px-2 py-1 rounded-full">${unreadCount}</span>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            },
+            
+            selectChatRecipient(recipientId) {
+                this.currentChatRecipient = DataLayer.find('users', recipientId);
+                document.getElementById('chat-window').innerHTML = this.renderChatWindow(recipientId);
+                
+                // Actualizar estilo del seleccionado en la lista
+                document.querySelectorAll('#recipient-list > div').forEach(el => el.classList.remove('border-primary-500', 'bg-primary-50'));
+                const selectedElement = document.querySelector(`#recipient-list > div[onclick="App.selectChatRecipient(${recipientId})"]`);
+                if (selectedElement) selectedElement.classList.add('border-primary-500', 'bg-primary-50');
+
+                // Forzar el scroll al final
+                setTimeout(() => {
+                    const chatContainer = document.getElementById('chat-container');
+                    if (chatContainer) chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 50);
+            },
+            
+            renderChatWindow(recipientId) {
+                if (!recipientId) {
+                    return `
+                        <div class="flex-1 flex items-center justify-center text-center text-gray-500">
+                            <i class="fa-solid fa-comments text-6xl text-gray-200 mb-4"></i>
+                            <p class="text-lg">Selecciona un contacto para iniciar la conversación.</p>
+                        </div>
+                    `;
+                }
+
+                const recipient = DataLayer.find('users', recipientId);
+                const chats = DataLayer.query('chats', c => 
+                    (c.sender_id === this.currentUser.id && c.receiver_id === recipient.id) ||
+                    (c.sender_id === recipient.id && c.receiver_id === this.currentUser.id)
+                ).sort((a, b) => moment(a.timestamp) - moment(b.timestamp));
+                
+                const chatsHtml = chats.map(c => {
+                    const isCurrentUser = c.sender_id === this.currentUser.id;
+                    return `
+                        <div class="flex ${isCurrentUser ? 'justify-end' : 'justify-start'} mb-4">
+                            <div class="max-w-xs lg:max-w-md ${isCurrentUser ? 'bg-primary-600 text-white rounded-t-xl rounded-bl-xl' : 'bg-gray-100 text-dark rounded-t-xl rounded-br-xl'} p-3 shadow-md">
+                                <p class="text-sm">${c.message}</p>
+                                <p class="text-xs mt-1 opacity-70 text-right">${moment(c.timestamp).format('hh:mm A')}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="p-4 border-b flex items-center gap-3">
+                        ${this.renderAvatar(recipient, 'w-10 h-10 text-md')}
+                        <h3 class="text-xl font-extrabold text-primary-800">${recipient.name}</h3>
+                    </div>
+                    
+                    <div id="chat-container" class="flex-1 p-6 overflow-y-auto chat-container">
+                        ${chats.length ? chatsHtml : '<div class="text-center text-gray-500 mt-10"><p>Inicia una conversación con ' + recipient.name + '.</p></div>'}
+                    </div>
+
+                    <div class="p-4 border-t bg-gray-50">
+                        <form onsubmit="event.preventDefault(); App.handleSendMessage()">
+                            <div class="flex gap-2">
+                                <input type="text" id="chat-input" class="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:ring-primary-500 focus:border-primary-500 transition" placeholder="Escribe tu mensaje..." required>
+                                <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white p-3 rounded-xl transition shadow-lg shadow-primary-500/30 w-12 h-12">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                `;
+            },
+            
+            handleSendMessage() {
+                const message = document.getElementById('chat-input').value.trim();
+                const sender_id = this.currentUser.id;
+                const receiver_id = this.currentChatRecipient.id;
+
+                if (!message || !receiver_id) return;
+                
+                const chat = {
+                    sender_id,
+                    receiver_id,
+                    message,
+                    timestamp: new Date().toISOString()
+                };
+                
+                DataLayer.insert('chats', chat);
+                document.getElementById('chat-input').value = '';
+                
+                // Recargar ventana de chat y forzar scroll
+                this.renderChatRecipientList(this.loadChatRecipientList()); // Actualizar lista (por si el chat es nuevo)
+                this.renderChatWindow(receiver_id);
+                setTimeout(() => {
+                    const chatContainer = document.getElementById('chat-container');
+                    if (chatContainer) chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 50);
+            },
+            
+            filterChatRecipients() {
+                const searchTerm = document.getElementById('chat-search').value.toLowerCase();
+                const allRecipients = this.loadChatRecipientList();
+                const filtered = allRecipients.filter(r => 
+                    r.name.toLowerCase().includes(searchTerm) || 
+                    r.email.toLowerCase().includes(searchTerm)
+                );
+                document.getElementById('recipient-list').innerHTML = this.renderChatRecipientList(filtered);
+            },
+
+            // --- Lógica de Gráficos (Stub) ---
+            initCharts: () => {
+                // Función stub para evitar errores al cargar el dashboard
+                const dummyData = [100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650];
+                
+                // Gráfico de Roles (Admin)
+                const roleCanvas = document.getElementById('roleDistributionChart');
+                if (roleCanvas) {
+                    const allUsers = DataLayer.query('users');
+                    const pasantes = allUsers.filter(u => u.role === 'pasante').length;
+                    const supervisors = allUsers.filter(u => u.role === 'supervisor' && !u.is_tutor).length;
+                    const tutors = allUsers.filter(u => u.role === 'supervisor' && u.is_tutor).length;
+                    const admin = allUsers.filter(u => u.role === 'admin').length;
+
+                    new Chart(roleCanvas, {
+                        type: 'pie',
+                        data: {
+                            labels: ['Pasantes', 'Supervisores', 'Tutores', 'Admin'],
+                            datasets: [{
+                                data: [pasantes, supervisors, tutors, admin],
+                                backgroundColor: ['#4f46e5', '#f97316', '#10b981', '#6366f1'],
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { position: 'right' },
+                                tooltip: { mode: 'index', intersect: false }
+                            }
+                        }
+                    });
+                }
+
+                // Gráfico de Horas Mensuales (Admin/Pasante/Tutor)
+                const monthlyCanvas = document.getElementById('monthlyHoursChart');
+                if (monthlyCanvas) {
+                    new Chart(monthlyCanvas, {
+                        type: 'line',
+                        data: {
+                            labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                            datasets: [{
+                                label: 'Horas Aprobadas',
+                                data: dummyData,
+                                borderColor: '#4f46e5',
+                                backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                                borderWidth: 3,
+                                tension: 0.4,
+                                pointRadius: 5,
+                                pointHoverRadius: 7,
+                                pointBackgroundColor: '#f97316',
+                                fill: true
+                            }]
+                        },
+                        options: { 
+                            responsive: true, 
+                            maintainAspectRatio: false,
+                            plugins: { 
+                                legend: { display: false },
+                                tooltip: { mode: 'index', intersect: false }
+                            },
+                            scales: { 
+                                x: { grid: { display: false } },
+                                y: { beginAtZero: true, grid: { color: '#e5e7eb' } }
+                            }
+                        }
+                    });
+                }
+            }
+        };
+
+        // Inicializar App
+        document.addEventListener('DOMContentLoaded', () => App.init());
+
+    </script>
+</body>
+</html>
